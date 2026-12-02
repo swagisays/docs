@@ -33,6 +33,7 @@
             "group": "Inbox",
             "pages": [
               "help/inbox/chat",
+              "help/inbox/notes",
               "help/inbox/filters",
               "help/inbox/24-hour-window",
               "help/inbox/team",
