@@ -1,0 +1,76 @@
+---
+title: 'Drip campaigns'
+description: 'Send WhatsApp messages one after another with waits in between, and let people leave by themselves when they reply, buy or no longer match.'
+icon: 'timer'
+---
+
+A **drip campaign** follows up with people on WhatsApp on its own: a message, a wait, the next message. Find it under **Automations → Drip campaigns**.
+
+![The list of drip campaigns with how many people are in each.](/images/app/automations/drips-list.png)
+
+## Make one
+
+<Steps>
+<Step title="Pick a ready-made drip">
+  New lead welcome, no reply, proposal sent, payment pending, appointment, onboarding, buy again or win back. Or start from scratch. Nothing is sent until you switch it on.
+
+  ![The ready-made drips.](/images/app/automations/drips-new.png)
+
+  Each ready-made drip shows its flow. Click it, or **Preview**, to see every wait, message and reply drawn as a flow beside a phone, and **Play it** to watch it run. The wording is sent only to people who wrote to you in the last 24 hours; everyone else gets the approved template you choose. Click **Use this drip** when you like it.
+
+  ![Preview of the "No reply follow-up" drip.](/images/app/automations/drips-preview.png)
+</Step>
+<Step title="Messages">
+  Choose the WhatsApp number. For each step, set how long to wait (**72 hours at most**) and choose an **approved template**. You can also type a message for people who wrote in the last 24 hours: it is free. Use `{{FIRSTNAME|there}}` for their name.
+
+  A step can be only for people who **haven't replied**, **read** or **didn't read** the last message.
+
+  ![A drip's messages and waits.](/images/app/automations/drips-messages.png)
+</Step>
+<Step title="Who joins">
+  People in the segments, lists, labels or deal stage you choose join by themselves. The page shows how many match today.
+
+  ![Who joins the drip.](/images/app/automations/drips-who.png)
+</Step>
+<Step title="When they leave">
+  They leave when they no longer match (for example the deal moved on), enter a segment you choose, or reply. Under **When something about them is true** you can add your own rules (a label, a field, a date) and mark one as **the goal**, such as paid. Anyone who replies STOP leaves straight away.
+
+  ![When people leave the drip.](/images/app/automations/drips-leave.png)
+</Step>
+<Step title="Save and switch on">
+  If something is missing, the page says what.
+</Step>
+</Steps>
+
+## Switch people between drips
+
+- Add a step **Move to another drip**, or choose a drip for people who finish without reaching the goal.
+- Under **People**, choose a drip and click **Move**.
+- In a workflow, use the step **Add to or leave a drip**.
+
+## A different goal for each deal stage
+
+On **Deals → Board**, click the target on a stage. You see the goals for deals sitting there, and can add one:
+
+- **New Closer goal:** Closer decides what to send and when. It opens already aimed at this stage, with the next stage as the win.
+- **New drip:** your own messages. Deals at the stage join by themselves. Reaching a later stage counts as the goal; change it in **When they leave → Goal: the deal reaches one of these stages**.
+
+Both stop when the deal moves on.
+
+![The goals of the Site visit stage.](/images/app/automations/deal-stage-goals.png)
+
+## Sending rules
+
+| Setting | What it does |
+| --- | --- |
+| Send from / Until | Messages due outside these hours wait for the next morning |
+| Send on Sundays | Off: Sunday's messages wait for Monday |
+| Hold a message | Waits if another automatic message went out recently |
+| One drip at a time | A person in one drip isn't added to another, unless it has a higher priority |
+
+Messages also wait while someone on your team has the chat.
+
+## Limits
+
+- Each wait is at most 72 hours. Add more steps for a longer drip, up to 30.
+- Pausing a drip stops all its messages. When you switch it on again, waits continue where they stopped.

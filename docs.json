@@ -173,6 +173,7 @@
             "pages": [
               "help/automation/workflows",
               "help/automation/workflow-templates",
+              "help/automation/drips",
               "help/automation/triggers",
               "help/automation/steps",
               "help/automation/test-and-runs",
@@ -208,6 +209,7 @@
               "help/ai/addy",
               "help/ai/addy-knowledge",
               "help/ai/addy-selling",
+              "help/ai/addy-agents",
               "help/ai/closer",
               "help/ai/closer-goals",
               "help/ai/ask-ai",
