@@ -164,6 +164,7 @@
                 "group": "Sell on WhatsApp",
                 "pages": [
                   "help/integrations/whatsapp-pay",
+                  "help/integrations/razorpay-ai",
                   "help/integrations/whatsapp-commerce"
                 ]
               }

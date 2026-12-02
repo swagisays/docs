@@ -1,0 +1,93 @@
+---
+title: 'Razorpay with Ask AI'
+description: 'Let Ask AI (and AI apps you connect) look up payments, refund, capture, send payment links and sell subscriptions in your own Razorpay account. Everything lands in your CRM: the deal, stock, invoice and an activity on the timeline.'
+icon: 'indian-rupee-sign'
+---
+
+Once your Razorpay account is connected, **Ask AI** can work in it for you: "why did Riya's payment fail?", "refund ₹500 on that payment", "send Arjun a payment link for ₹2,000", "put Meera on the monthly plan", "where is yesterday's settlement?". AI apps you connect to AdsEra ([Connect AI apps](/help/ai/connect-ai-apps)) get the same abilities and follow the **same switches as Ask AI**: there is no separate switch for them.
+
+**Where:** **Get paid → What AI may do with Razorpay**. [Open it →](https://app.adsera.in/dashboard/payments)
+
+<Note>
+This uses the **Key ID and Key Secret** you saved under **Get paid → Razorpay account**. Connect those first. The section stays empty until you do.
+</Note>
+
+## What it can do
+
+| Group | Ask AI can | Starts |
+| --- | --- | --- |
+| **Payments and orders** | Look up payments and orders: paid or not, the amount, and **why a payment failed**. **Capture** an authorized payment (the full amount). | Look-ups on, capture **off** |
+| **Refunds** | See refunds and whether they were processed. **Refund** all or part of a payment, and put the stock back if you say so. | Look-ups on, refunding **off** |
+| **Payment links** | See links and what was paid on them. **Make a link** for a contact (a deal is opened for it), or cancel one. | Look-ups on, creating **off** |
+| **Subscriptions** | See your plans and subscriptions. **Create a plan**, **subscribe a contact** to it, and **cancel** a subscription. | Look-ups on, changes **off** |
+| **Settlements** | See what Razorpay paid out to your bank, with fees and the bank reference (UTR). | On |
+
+Anything that moves or changes money starts **off**. Turn each group on or off, or set tools one by one, under **Used by agents** on that page. Only **Ask AI** appears there: **Addy on WhatsApp** and the **Meta AI agent** talk to your customers, so refunds and subscription changes are not given to them. They keep collecting money through [WhatsApp Pay](/help/integrations/whatsapp-pay).
+
+## Nothing happens outside your CRM
+
+Whatever Ask AI does with money, your CRM keeps up, the same as when your team does it by hand:
+
+| Event | What your CRM records |
+| --- | --- |
+| A payment link or request is made | A **deal** (opened for you if there isn't one), the payment request, and an activity: "Payment of ₹2,000 requested by payment link". |
+| It is paid | The deal moves to **Won**, **stock** goes down for catalog products, the receipt is sent, a GST **invoice** is issued, and an activity says who paid and how. |
+| A payment attempt fails | An activity with the bank's reason. |
+| A request is cancelled | The request, its link and an activity. |
+| A refund is made | An activity at once; when Razorpay confirms, the deal's balance opens up and a **credit note** is issued. |
+| A subscription is created | A deal, a subscription record, then invoices and renewals on every period, each with an activity (created, started, renewed, cancelled). |
+| A payment is captured | Its request is confirmed straight away, without waiting for Razorpay's webhook. |
+
+You see these on the **deal's timeline** and the contact's timeline (filter **Payments**). Each entry says whether it was **by AI**, **by the team**, **by the customer** or **automatic**, so you can always tell who did what.
+
+## Safety rules
+
+- **Ask AI asks first.** It shows a card with the amount and waits for your OK before every refund, capture, link, or subscription change, even when you have it on automatic. **Connected AI apps don't show that card**: they rely on their own confirmation prompt, so switch refunds and links on only if you trust the apps you have connected.
+- **Only an admin can refund.** If someone else asks Ask AI for a refund, it says no.
+- **A refund is checked first.** The payment must be paid, and the amount can't be more than what is left or under ₹1. Repeating the same request returns the first refund, and the same amount refunded again within 15 minutes is refused.
+- **Refunds can't be undone.** The customer gets the money back in 5-7 working days.
+- **Stock comes back only when you ask.** Ask AI asks you each time whether the goods return. Say yes and, for a **full** refund of a deal's only payment, the sale's stock goes back to the product (a "return" entry in the stock log, once per refund). A partial refund never returns stock. Stock held in warehouses is listed for you to put back by hand.
+- **No card or bank details.** Ask AI never sees a customer's card, UPI or bank details, or the Key Secret.
+- **No double links.** The same amount to the same contact while an unpaid link is still open (15 minutes) is refused.
+- **Test mode is flagged.** With test keys (`rzp_test_…`) no real money moves, and Ask AI says so.
+- **Not on AdsEra's own keys.** Accounts running on AdsEra's own Razorpay keys can't use the refund and subscription tools.
+- **Capture is all or nothing.** Ask AI captures the whole authorized amount; there is no partial capture. Razorpay refunds an uncaptured payment by itself after 3 days.
+- **Subscriptions can't be paused.** AdsEra's billing has no paused state, so Ask AI can only cancel a subscription (at the end of the paid period, or now). Subscriptions made in Razorpay itself can also be paused and resumed.
+
+## Collect money: a deal, a manual deal, or a one-off link
+
+<Tabs>
+<Tab title="For a deal">
+Ask: "Ask Riya for the balance on her deal." Ask AI shows the amount and how it will be sent (Pay Now or a payment link), then sends it on WhatsApp. When she pays, the deal moves to **Won**, stock and the receipt follow.
+</Tab>
+<Tab title="A manual deal first">
+Ask: "Make a deal for Arjun, 2 × Starter pack, and send him a payment link." Ask AI finds his contact, creates the deal (it asks which pipeline and stage if it isn't clear), shows the total, and then collects as above.
+</Tab>
+<Tab title="A one-off link">
+Ask: "Send Arjun a payment link for ₹2,000, booking deposit." Ask AI makes the link for Arjun's contact (a deal is opened for it, so stock, the invoice and the activity follow when it is paid) and sends you the link to pass on. Nothing is sent to the customer until Ask AI sends it in the chat, and it asks first.
+</Tab>
+</Tabs>
+
+### Charge a customer every month
+
+Ask: "Put Arjun on the Gold plan." Ask AI looks for your plan (or, after asking you, creates one: name, price and how often), tells you the amount per charge, then subscribes Arjun. AdsEra **bills** it like every subscription: a deal, a GST invoice each period, reminders and renewals. **Nothing is charged until Arjun pays the first link or authorizes autopay**, and that link is only sent when Ask AI sends it.
+
+## What it doesn't do
+
+- Send **payouts** or take money out of your account.
+- Answer disputes and chargebacks, or capture only part of a payment.
+- Create bare Razorpay orders, which your CRM couldn't follow. A payment link or a request on a deal does the same job, tracked.
+- Change your Razorpay keys, webhook or settings: those stay on the Get paid page.
+
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| The section says to connect Razorpay first | Add your Key ID and Secret under **Get paid → Razorpay account**. |
+| "Razorpay rejected the saved keys" | Create new keys in Razorpay (**Settings → API Keys**) and save them again. |
+| Ask AI says an action is turned off | Switch that group on under **Used by agents → Ask AI**. |
+| A refund says "Only a captured payment can be refunded" | The payment failed, was never captured, or is already fully refunded. |
+| A refund says it can't return stock | Only a full refund of a deal's only payment returns stock. Refund without stock and put it back in the product. |
+| "A plan with that name already exists" | Use that plan, or pick another name. |
+| "This contact already has this plan" | Cancel the existing subscription first. |
+| "Couldn't reach Razorpay" | Wait a minute and ask Ask AI to look the payment up before trying again: it may have gone through. |
