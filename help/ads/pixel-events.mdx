@@ -1,10 +1,10 @@
 ---
-title: 'Pixel & events'
-description: 'Tell Meta which of your ad leads became real customers, so your ads find more people like them: connect your lead sources, choose your pixel, add rules and read what was sent.'
+title: 'Pixel & events (Meta Conversions API)'
+description: 'Send real conversion signals back to Meta through the Conversions API (CAPI) so your ads find qualified buyers instead of junk clicks: connect lead sources, choose your pixel, add funnel rules and track sent events.'
 icon: 'radar'
 ---
 
-When someone comes from your Meta ad, Meta only knows they clicked. It doesn't know that Rahul booked a site visit a week later, or that Sneha paid a token amount. **Pixel & events** tells Meta. Meta then shows your ads to more people like the ones who became customers, and each good lead costs you less.
+When someone comes from your Meta ad, Meta only knows they clicked or started a chat. It doesn't know that Rahul booked a site visit a week later, or that Sneha paid a token amount. **Pixel & events** sends those real outcomes back to Meta through the **Meta Conversions API (CAPI)**. Meta then shows your ads to more people like the ones who became real customers, filtering out low-intent clickers and lowering your cost per qualified buyer.
 
 You set it up once. After that AdsEra sends the updates by itself, every time a lead moves forward.
 
@@ -20,11 +20,12 @@ You need a connected Meta ad account first ([Connect your Meta ad account](/help
 
 | Word | What it means |
 | --- | --- |
+| **Conversions API (CAPI)** | Meta's official server-to-server connection that lets AdsEra report offline, CRM and WhatsApp conversions back to Meta Ads Manager. |
 | **Pixel** | The place in Meta where your updates are kept. Meta's Events Manager calls it a **dataset**. Most businesses have one main pixel, plus one WhatsApp pixel if they run WhatsApp ads. |
-| **Event** (update) | One thing you tell Meta about one person, like **Lead**, **Schedule** or **Purchase**. |
+| **Event** (update) | One thing you tell Meta about one person, like **Lead**, **QualifiedLead**, **Schedule** or **Purchase**. |
 | **Rule** | When something happens to a lead in AdsEra, send this event. For example: *when a deal moves to Site visit, send Schedule*. |
 | **Funnel stage** | A step from new lead to customer: Initial Lead → … → Customer. A rule only sends once it sits on a stage. |
-| **Meta ad signals** | The same idea inside Addy and Closer (AI): their **Meta ad signals** tabs send to the pixel you set up here. |
+| **Meta ad signals** | The same CAPI pipeline inside [Addy](/help/ai/addy#meta-ad-signals) and [Closer](/help/ai/closer#meta-ad-signals): their **Meta ad signals** tabs create and send rules to the pixel you set up here. |
 
 ## Set it up in 5 steps
 
