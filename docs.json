@@ -159,6 +159,12 @@
             ]
           },
           {
+            "group": "Trust & security",
+            "pages": [
+              "help/legal/sub-processors"
+            ]
+          },
+          {
             "group": "Legacy",
             "pages": [
               "help/channel/email/email",
