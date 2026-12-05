@@ -21,7 +21,7 @@ Keeping this on protects your number: people who can’t stop your messages tend
   In **Enter keywords**, type a word like **STOP** and click **Add** (or press Enter). It shows as a chip. Click × on a chip to remove it.
 </Step>
 <Step title="Add every way people write it">
-  The word must be the whole message, written the same way. Capital letters count, so add **STOP** and **stop**, and the words your customers use, like **UNSUBSCRIBE** or **band karo**.
+  The word must be the whole message. Capital letters, extra spaces and a closing full stop don't matter. Add the words your customers use. **If you add no words**, these are used: `STOP`, `UNSUBSCRIBE`, `STOP PROMOTIONS`, `BAND KARO`, `बंद करो`, `बंद करें`.
 </Step>
 <Step title="Choose the reply">
   The switch next to **Opt-out response** turns the automatic reply on or off. Click **Configure** to write it.
@@ -47,6 +47,7 @@ The **Opt-in keywords** card works the same way: add words like **START** and **
 ## What happens after someone opts out
 
 - Their contact is marked as not subscribed to WhatsApp.
+- Nothing else answers that message: no workflow, auto-reply or Addy. Workflows waiting for their reply stop, planned follow-ups are cancelled, and only your opt-out reply is sent (if it is on). A workflow that starts on one of these words will not start.
 - **Broadcasts skip them** from then on.
 - You can still reply to them in the inbox when they message you.
 - If they opted out by replying to a broadcast, the broadcast’s report counts them under **Unsubscribed**.
@@ -56,7 +57,7 @@ The **Opt-in keywords** card works the same way: add words like **START** and **
 
 | Field | What it does | Example |
 | --- | --- | --- |
-| Opt-out keywords | Words that opt someone out | STOP, stop, UNSUBSCRIBE |
+| Opt-out keywords | Words that opt someone out (none added = the default words) | STOP, UNSUBSCRIBE |
 | Opt-out response (switch) | Send a reply when someone opts out | On |
 | Configure → Text / Quick reply | What the reply says | “You won’t get offers from us any more.” |
 | Opt-in keywords | Words that opt someone back in | START, start |

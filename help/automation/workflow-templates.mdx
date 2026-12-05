@@ -1,6 +1,6 @@
 ---
 title: 'Workflow templates'
-description: 'Ten ready-made workflows for Indian businesses: welcome Meta leads, reminders, payment reminders, missed calls, birthdays and more. Answer a few questions and finish it in the editor.'
+description: 'Ready-made workflows for Indian businesses: welcome Meta leads, reminders, payment reminders, missed calls, birthdays and more. Answer a few questions and finish it in the editor.'
 icon: 'shapes'
 ---
 
@@ -23,6 +23,11 @@ icon: 'shapes'
 ![The Payments & orders group.](/images/app/automations/workflow-templates-payments.png)
 </Step>
 <Step title="Read the card">What it does, its steps, and why it helps.</Step>
+<Step title="Click Preview to see the whole workflow">
+Or click the small picture on the card. Every step and branch is drawn as it will look in the editor, and a phone shows what your customer gets. Click **Play it** to watch it run step by step, or tap a choice in the phone to follow another path. For a long workflow, click **Show the whole flow**. The message wording is a sample: you pick your own approved template. Nothing is created until you click **Use this template**.
+
+![Preview of "No reply in 24 hours: send a reminder".](/images/app/automations/workflow-template-preview.png)
+</Step>
 <Step title="Click Use this template">
 A window asks only what this template needs.
 
@@ -47,6 +52,7 @@ It opens in the editor as a **Draft**.
 | **Team member who gets the task** | Who gets the task the workflow makes | Rohan Kulkarni |
 | A label | The label the workflow looks for ("they replied", "hot lead", "cold lead") | Hot lead |
 | **Form** | The AdsEra form that starts it | Site visit request |
+| **Drip they join** | One of your drip campaigns | New lead welcome |
 | **Date field** | The contact field with the date (birthday or anniversary) | Birthday |
 
 **Create draft workflow** stays greyed out until every question is answered. "No approved templates on this number yet" means you need to make one in WhatsApp → Templates first.
@@ -65,6 +71,9 @@ It opens in the editor as a **Draft**.
 | **Birthday or anniversary greeting** | Every day at 9:00 AM | Finds contacts whose date is today and sends your greeting (up to 100 contacts a day) | A date field on contacts |
 | **Re-engage cold leads every week** | Every Monday at 10:00 AM | Sends your comeback offer to contacts with your "cold" label (up to 100 a week) | A label, a Marketing template |
 | **Order confirmation when they pay** | A payment is received | Sends an order confirmation and a "deliver the order" task | WhatsApp Pay or Razorpay |
+| **New Meta lead into a drip** | A Meta lead form is filled in | Adds them to your drip campaign | A drip, switched on |
+| **Unpaid after 2 hours: start the payment drip** | You send a payment request | Waits 2 hours, and if still unpaid adds them to your payment drip | A drip; WhatsApp Pay or Razorpay |
+| **Addy qualifies new leads, your team gets the good ones** | A Meta lead form is filled in | Sends your template, Addy talks to them, a task for the ready ones and those who ask for a person | Addy switched on for the number |
 
 <Note>Templates send WhatsApp **templates** (approved by Meta), so they reach people even outside the 24-hour window. Map each template's variables in the editor before you publish.</Note>
 

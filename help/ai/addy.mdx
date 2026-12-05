@@ -64,7 +64,7 @@ Once Addy is live it shows **Make Addy better**: answer the questions customers 
 |---|---|
 | **Last 30 days** | Chats, Leads, Hot leads, Booked, Orders, Paid, Handed over and Credits used. Each reply uses about 1–2 AI credits. |
 | **Best leads** | The best-scored leads (0–100). Red is hot, amber warm, blue cold. The line under each says why, like "Booked a site visit for Saturday; budget ₹70 lakh". |
-| **Waiting for your team** | Chats Addy handed over, with the reason and a summary. **Open inbox** opens your chats; **Let Addy reply again** gives the chat back to Addy. |
+| **Waiting for your team** | Chats Addy handed over, and requests for a person made outside your hours, with the reason and a summary. **Open inbox** opens your chats; **Let Addy reply again** gives the chat back to Addy. |
 
 ![Best leads and the chats waiting for your team.](/images/app/ai/addy-overview-handover.png)
 
@@ -81,7 +81,7 @@ Once Addy is live it shows **Make Addy better**: answer the questions customers 
 | **Marketing** | Offers, launches, cold leads. |
 | **All-rounder** | Sales, support and updates. |
 
-If Meta's own AI agent is live on a number, it says so in orange: Addy won't answer there. Your keyword auto-replies still win when a keyword matches.
+If Meta's own AI agent is live on a number, it says so in orange: Addy won't answer there. A workflow that is waiting for the customer's answer, or a matching keyword auto-reply, still wins.
 
 **About your business**: Addy always knows what you write here.
 
@@ -178,7 +178,11 @@ Addy always hands over when a customer asks for a person, is upset, wants a refu
 | What Addy says when handing over (optional) | Our sales manager will call you within an hour. |
 | Hand back to Addy after (hours, 0 = never) | 24 |
 
-Your team gets a summary in the chat and a notification. When you reply yourself in the inbox, Addy stops in that chat. Give it back with **Let Addy reply again** on the Overview, or from the chat in the inbox.
+Your team gets a summary in the chat and a notification.
+
+A request for a person that nobody has answered is never handed back on its own. It stays under **Waiting for your team**, and your team is reminded once a day for a week. The hand-back time applies once someone on your team has replied or taken over.
+
+When you reply yourself in the inbox, Addy stops in that chat. Give it back with **Let Addy reply again** on the Overview, or from the chat in the inbox.
 
 ## Actions
 
@@ -265,7 +269,7 @@ A call minute uses about 25–40 AI credits; the tab shows the exact figure. **R
 
 ## Connections
 
-Let Addy use your other systems (a stock sheet, orders, bookings) so it answers with live data. Connect the app once in **Connected tools**, then come back to choose what Addy may do with it in customer chats. Anything that changes something is used only after the customer confirms in the chat.
+Let Addy use your other systems (a stock sheet, orders, bookings) so it answers with live data. Connect the app once in **Marketplace**, then come back to choose what Addy may do with it in customer chats. Anything that changes something is used only after the customer confirms in the chat.
 
 ![The Connections tab with a connected inventory sheet.](/images/app/ai/addy-connections.png)
 

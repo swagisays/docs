@@ -1,144 +1,143 @@
 ---
 title: 'Calling: every WhatsApp call'
-description: 'See every WhatsApp call in one table, open a call to read its summary and transcript or play the recording, and take over a call Addy is on.'
+description: 'Every WhatsApp call in one inbox: open a call for its summary, recording and transcript, listen in live, take over, and pass a call between Addy, its agents and your team with a note.'
 icon: 'phone'
 ---
 
-**Calling** lists every WhatsApp call on your numbers: who called, who answered (Addy or a person on your team), how long it took and what was said. At the top, **Live now** shows the calls ringing or in progress, and lets you **take over** a call Addy is on.
+**Calling** works like the WhatsApp inbox: your calls are on the left, the call you open is in the middle, and the caller's details open on the right. Calls ringing or in progress are at the top, where you can **listen in** or **take over**. A call can move between Addy (or one of its agents) and the people on your team, and a note and summary go with it.
 
-Use it to call back the people you missed, to check what Addy promised a customer, or to jump into a call when a customer needs a person.
+**Where:** **Inbox → Calling**, next to **WhatsApp** and **Email** at the top of the inbox. [Open it →](https://app.adsera.in/dashboard/calls)
 
-**Where:** **Inbox → Calling**. On a chat screen, **Calling** is also next to **WhatsApp** and **Email** at the top. [Open it →](https://app.adsera.in/dashboard/calls)
+**Before you start:** a WhatsApp number on the Cloud API with calling switched on (see [WhatsApp calling](/help/channel/whatsapp/calling)). Calls on a Coexistence number (also on the WhatsApp Business app) stay in the phone app.
 
-**Before you start:** a WhatsApp number on the Cloud API with calling switched on (see [WhatsApp calling](/help/channel/whatsapp/calling)). Calls on a Coexistence number (also on the WhatsApp Business app) stay in the phone app and are not listed.
-
-![Inbox → Calling: Live now at the top, then every call.](/images/app/inbox/calling.png)
+![Inbox → Calling: live calls on top, then every call.](/images/app/inbox/calling.png)
 
 ## Find a call
 
 <Steps>
-<Step title="Open Inbox → Calling">The newest call is at the top.</Step>
+<Step title="Open Inbox → Calling">The newest call is at the top of the list.</Step>
 <Step title="Pick a tab">**All calls**, or **Missed** for the calls nobody answered.</Step>
-<Step title="Narrow it down">
+<Step title="Search or filter">
+Type part of a name or number in **Search name or number**. The filter button next to it has:
 
-| Filter | Choices | Use it to |
-| --- | --- | --- |
-| **Direction** | **In and out**, **Incoming** (they called you), **Outgoing** (you called them) | See only the calls customers made |
-| **Answered by** | **Addy or a person**, **Addy**, **A person** | Check Addy's calls |
-| **Date** | **Any time**, **Today**, **Last 7 days**, **Last 30 days** | Today's calls |
-| **Search name or number** | Part of a name or phone number | Find one caller |
-
-![The Answered by filter.](/images/app/inbox/calling-filter.png)
+| Filter | Choices |
+| --- | --- |
+| **Direction** | **In and out**, **Incoming** (they called you), **Outgoing** (you called them) |
+| **Answered by** | **Addy or a person**, **Addy**, **A person** |
+| **Date** | **Any time**, **Today**, **Last 7 days**, **Last 30 days** |
 </Step>
-<Step title="Read the row">See the columns below. Click the caller's name to open their contact page.</Step>
 </Steps>
 
-### The columns
+Each call in the list shows the caller, when, whether it came in or went out, who answered and for how long. A red dot means it was recorded; the page icon means it has a summary. Missed calls are in red.
 
-| Column | What it shows |
-| --- | --- |
-| **Caller** | Their name and number |
-| **Direction** | **Incoming** or **Outgoing** |
-| **Result** | **Answered**, **Missed**, **On a call** (in progress) or **Ringing** |
-| **Answered by** | **Addy**, **Addy → Rohan Kulkarni** (Addy put the caller through to Rohan), a teammate's name, or **—** for a missed call |
-| **Length** | Minutes and seconds |
-| **Number** | Your WhatsApp number they called (or you called from) |
-| **When** | Date and time |
-| Last column | A red dot: the call was recorded. A page icon: it has a summary |
+## Open a call
 
-### What each result means
+Click a call. It opens in the middle:
 
-| Result | Meaning |
-| --- | --- |
-| **Answered** | Someone (Addy or a person) took the call and it has ended |
-| **Missed** | Nobody answered, or the call was declined |
-| **On a call** | Happening right now |
-| **Ringing** | Ringing right now (it also shows in **Live now**) |
-
-![The Missed tab.](/images/app/inbox/calling-missed.png)
-
-## Open a call: summary, recording and transcript
-
-Click a row (anywhere except the name). A panel opens on the right.
-
-![One call: the facts, summary, recording and transcript.](/images/app/inbox/calling-drawer.png)
+![One call: the facts, summary, recording, who it was passed to, and the transcript.](/images/app/inbox/calling-drawer.png)
 
 | Part | What it shows |
 | --- | --- |
-| **Open contact** / **Open chat** | Their contact page, or their WhatsApp chat on the number they called (call them back with the phone icon there) |
 | **When**, **Direction**, **Result**, **Answered by**, **Length**, **Number** | The facts |
-| **AI credits** | What Addy's part of the call used (Addy's calls only) |
-| Chips | **Answered by Addy** or the teammate, the length, **Put through to …**, the AI credits and the language |
-| **Summary** | One line on what the call was about |
-| **Recording** → **Play the recording** | Plays it in the panel. Only recorded calls have it |
-| Transcript | Every line: the caller on the left, Addy or your teammate on the right. If Addy's transcript language is set, switch between it and **Original** |
-| Call-back note | When nobody was free to take a call Addy passed on, the call-back task Addy booked |
+| **Summary** | What the call was about |
+| **Recording** → **Play the recording** | Plays it here (recorded calls only) |
+| **Passed on** | Every hand-over: who passed it to whom, when, why, what had been said so far, and the note |
+| Transcript | Every line: the caller on the left, Addy or your teammate on the right |
 
-<Note>Only calls Addy answers are transcribed. A call your team answered shows its facts and recording (if recorded).</Note>
+At the top right:
+- **Contact details** (the card icon) opens the caller's details, labels, notes and tasks beside the call, as in the chat.
+- **Open chat** opens their WhatsApp chat in a panel, so you can reply without leaving Calling.
 
-## Take over a call Addy is on
+<Note>Only the parts of a call Addy handles are transcribed. When your team has the call, the transcript stops; the facts, the hand-overs and the recording (if Addy recorded the call) are still there.</Note>
 
-**Live now** shows every call ringing or in progress, Addy's and your team's. It refreshes every few seconds, and straight away when your call window rings.
+## Calls that are live now
+
+Calls ringing or in progress are at the top of the list. Each shows who has it right now: **Talking to Asha (Sales)**, **With Rohan Kulkarni**, or **Ringing**. The red **live calls** pill in the top bar shows how many there are, wherever you are in AdsEra. Click it to come here.
+
+### Listen in
+
+Click **Listen** on a live call. A window opens at the bottom right: you hear both sides, and the caller and the person on the call can't hear you. When Addy has the call, what's said appears line by line. **Mute** keeps the lines without the sound.
+
+![Listening in on a call Addy is on.](/images/app/inbox/calling-listen.png)
+
+### Take over
+
+Click **Take over** (on the live call, or **Take over the call** in the listen window). Your call window rings; click **Accept** and the caller is put through to you. Whoever had the call (Addy or a teammate) leaves it. The chat is assigned to you.
+
+## Pass a call on
+
+While you're on a call, click the **pass on** button (the phone with an arrow) in your call window.
+
+![Pass this call on: Addy's agents or a teammate, with a note.](/images/app/inbox/calling-pass-on.png)
 
 <Steps>
-<Step title="Find the call">A call with Addy says **Talking to Addy**.</Step>
-<Step title="Click Take over">Your call window rings, the same way it does when Addy hands a call to you: "Addy is putting this caller through (you asked to take over)".</Step>
-<Step title="Click Accept in the call window">The caller is put through to you and Addy leaves the call. In the list it shows **Addy → your name**.</Step>
+<Step title="Pick who takes it">
+- **Addy**: the all-rounder, or one of its agents: **Sales**, **Support** or **Marketing** (the agents you set up in AI → Addy → Agents).
+- **A teammate**: everyone online. Someone already on a call is greyed out.
+</Step>
+<Step title="Write a note">What they need and why you're passing it on. Addy reads it before it speaks; a teammate sees it before they pick up.</Step>
+<Step title="Click Pass to Addy or Ring them">
+- **To Addy**: it takes over straight away and tells the caller it's taking over from you. Your side of the call ends.
+- **To a teammate**: their call window rings. You stay on the call until they pick up. If they don't, you get a message and you still have the caller.
+</Step>
 </Steps>
 
-### When it can't be taken over
+### When Addy passes a call to your team
 
-AdsEra can only take over a call from the server that is running it. If it can't, the card says **This call can't be taken over from here** and shows **Call back now**, which opens the chat so you can call them back when Addy is done.
+On a call, Addy puts the caller through to a person when they ask for one, want to negotiate or complain, or need a decision Addy can't make. Everyone free is rung (the contact's owner first); the first to accept gets the caller, and the chat is assigned to them. If nobody picks up, Addy books a call-back task and carries on.
 
-![A call that can't be taken over: Call back now.](/images/app/inbox/calling-blocked.png)
+The call window shows, under the caller's name, who is passing the call, **Why**, and **So far** (a short summary of the conversation) before you pick up. A teammate's note shows in sand colour. They stay in your call window during the call.
 
-| Message | Why | What to do |
-| --- | --- | --- |
-| This call can't be taken over from here | The call ended, or another server runs it | Let Addy finish, then **Call back now** |
-| Your browser isn't connected for calls right now | AdsEra lost its live connection in your browser | Reload AdsEra and click **Take over** again |
-| A teammate already has this call | Someone took it first (or Addy already put them through) | Nothing: it's handled |
+<CardGroup cols={2}>
+<Card title="From Addy">![Addy passing a caller on: why, and what's been said.](/images/app/inbox/calling-ring-from-addy.png)</Card>
+<Card title="From a teammate">![A teammate passing a caller on, with a note.](/images/app/inbox/calling-ring-from-teammate.png)</Card>
+</CardGroup>
 
-A ringing call that isn't Addy's says **Answer it in the call window**: incoming calls ring in your call window wherever you are in AdsEra.
+Every hand-over is also written in the WhatsApp chat ("Call passed from Asha (Sales) to Priya Mehta"), and kept on the call under **Passed on**.
+
+## Calls on the contact's timeline
+
+Every call is on the contact's **Activity**: its summary, the result, its length, who answered, how many times it was passed on, and whether it was recorded. Click it to open the full call: recording, hand-overs and transcript. **Calls & meetings** shows only calls and meetings.
+
+![A WhatsApp call on the contact's timeline.](/images/app/inbox/calling-timeline.png)
+
+## Calling settings
+
+**Calling settings** at the top right of Calling (also **Settings → Calling**) is where you choose who answers WhatsApp calls on each number: **Your team**, **Addy (AI)** or **Your system** (your own software, through the API). **Set up Addy's calls** opens Addy's voice, language, recording and recap settings.
+
+![Settings → Calling.](/images/app/inbox/calling-settings.png)
+
+Whoever answers first, the call can be passed on later.
 
 ## Who sees which calls
 
-Admins see every call. A team member sees the calls on the WhatsApp numbers they can use, for the contacts they may see (their own, or theirs and unassigned ones, as their role says). The page needs the **WhatsApp chats** permission.
-
-## When there are no calls
-
-![No calls yet.](/images/app/inbox/calling-empty.png)
-
-Calls show up once customers call your WhatsApp number, or you call them from a chat. Check that calling is on for your number in [WhatsApp calling](/help/channel/whatsapp/calling).
-
-## On a chat screen
-
-The chat screens keep the full width: the Inbox menu is folded away. **Calling** is at the top, next to **WhatsApp** and **Email**; the panel icon at the top left opens the Inbox menu.
-
-![WhatsApp, Email and Calling at the top of the chat screen.](/images/app/inbox/calling-chat-switch.png)
+Admins see every call. A team member sees the calls on the WhatsApp numbers they can use, for the contacts they may see. Listening, taking over and passing a call on follow the same rule. The page needs the **WhatsApp chats** permission.
 
 ## Troubleshooting
 
-| What you see | Fix |
-| --- | --- |
-| A call shows **Ringing** but nobody is calling | Its end never reached AdsEra. It drops off **Live now** after 2 minutes. |
-| **Play the recording** says it couldn't load | Try again. Recording is switched off in Addy → Calls for calls after that change. |
-| No transcript | Only calls Addy answers have one. |
-| A teammate can't see a call | The number isn't one of theirs, or the contact isn't theirs (Team access and their role). |
+| What you see | Why | What to do |
+| --- | --- | --- |
+| **You can't listen to this call from here** / **can't be taken over from here** | The call ended, or another AdsEra server is running it | Wait for it to end, then call them back from the chat |
+| **Your browser isn't connected for calls right now** | AdsEra lost its live connection in your browser | Reload AdsEra and try again |
+| **They aren't online right now** | The teammate isn't signed in | Pick someone else, or pass it to Addy |
+| **Out of AI credits: Addy can't take the call** | No AI credits left | Top up in AI → AI credits |
+| A call shows **Ringing** but nobody is calling | Its end never reached AdsEra | It drops off after 2 minutes |
+| No transcript | Only Addy's parts of a call are transcribed | — |
 
 ## Questions
 
 <AccordionGroup>
-<Accordion title="Does taking over end Addy's part straight away?">Yes, once you click **Accept** in the call window. Until then Addy holds the caller with music.</Accordion>
-<Accordion title="Can I call someone from here?">Click the call, then **Open chat**, and use the phone icon at the top of the chat.</Accordion>
-<Accordion title="Are calls in Reports?">Not yet: use this page. Addy's own call list and settings are in WhatsApp → Addy & calling (AI → Addy → Calls).</Accordion>
-<Accordion title="Can a workflow react to a missed call?">Yes: Automation → Workflow templates → **Missed call: WhatsApp them and make a task**.</Accordion>
+<Accordion title="Can the caller hear me when I listen in?">No. The listen window only plays the call to you. To talk, click **Take over the call**.</Accordion>
+<Accordion title="What does Addy say when I pass it a call?">It says in one sentence that it's taking over from you, then carries on from where the caller is, using your note. It doesn't start over with a greeting.</Accordion>
+<Accordion title="Can I pass a call from one of Addy's agents to another?">Yes: a teammate on the call, or listening in and taking over, can pass it to any agent. Addy itself passes calls only to people.</Accordion>
+<Accordion title="Does passing a call cost AI credits?">Only the time Addy (or its agent) is on the call uses credits, as for any call Addy answers.</Accordion>
 </AccordionGroup>
 
 ## Related
 
 <CardGroup cols={2}>
+<Card title="Notes in the chat" href="/help/inbox/notes">Write notes your team sees, mention teammates and set reminders.</Card>
 <Card title="WhatsApp calling" href="/help/channel/whatsapp/calling">Switch calling on for a number.</Card>
-<Card title="Addy" href="/help/ai/addy">Let Addy answer calls and chats.</Card>
-<Card title="Lead handover" href="/help/crm/lead-handover">Who gets a lead, and when Addy hands over.</Card>
+<Card title="Addy's agents" href="/help/ai/addy-agents">Sales, Support and Marketing agents.</Card>
 <Card title="Workflow templates" href="/help/automation/workflow-templates">Missed call → WhatsApp + task.</Card>
 </CardGroup>

@@ -79,7 +79,14 @@ Type in **Search keywords** to find one. The **⋮** menu on a row has **Edit**,
 | **Message contains the word** | The word is anywhere in the message | “what is the price of 2BHK?” |
 | **Welcome message (any first message)** | Anyone starts a conversation | Any first message |
 
-When several could fire, AdsEra uses **Message contains the word** first, then **Similar words**, then **Exact words**. A welcome message is sent first, before any keyword reply.
+When several could fire, AdsEra uses **Message contains the word** first, then **Similar words**, then **Exact words**. 
+
+**One message, one answer.** When several things could reply, only the first of these does:
+
+1. A [workflow](/help/automation/workflows) that is waiting for this person's answer, or that starts on their keyword and sends a message.
+2. A matching keyword auto-reply (after the welcome, if this message starts the conversation).
+3. [Addy](/help/ai/addy), when it is on and a first message is more than a greeting.
+4. The welcome message: for a bare greeting such as "Hi" or "Namaste", or when Addy is not answering.
 
 ## Turn off, edit or delete
 
