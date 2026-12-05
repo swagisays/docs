@@ -360,15 +360,6 @@
             ]
           },
           {
-            "group": "Meta Business AI (Meta's agent)",
-            "pages": [
-              "api-reference/business-agent/event",
-              "api-reference/business-agent/event-status",
-              "api-reference/business-agent/take",
-              "api-reference/business-agent/release"
-            ]
-          },
-          {
             "group": "CRM: Contacts",
             "pages": [
               "api-reference/crm/overview",

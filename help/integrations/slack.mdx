@@ -1,10 +1,10 @@
 ---
 title: 'Slack'
-description: 'Post AdsEra alerts to a Slack channel: AI handovers, new ad leads, template reviews, WhatsApp account and ad issues, and more. You choose which.'
+description: 'Connect Slack once in one click: post AdsEra alerts to your channel, let Addy escalate urgent leads, and let Ask AI read channels, find teammates and post updates.'
 icon: 'slack'
 ---
 
-Connect Slack to post AdsEra alerts to one channel as they happen. Your team then sees new leads, AI handovers and account problems without opening AdsEra. You choose which alerts are posted.
+Connect Slack once for your whole company. AdsEra posts real-time alerts (new ad leads, AI handovers, bookings, WhatsApp account and Meta ad issues) to your chosen channel, lets **Addy** alert your team on urgent chats, and lets **Ask AI** look up channels, recent messages and teammates or post updates when you confirm.
 
 
 ![Slack: the channel AdsEra posts to.](/images/app/automations/slack.png)
@@ -20,7 +20,7 @@ Connect Slack to post AdsEra alerts to one channel as they happen. Your team the
 
 <Steps>
 <Step title="Start in AdsEra">
-  Open **Marketplace → Slack** and click **Connect**.
+  Open **Automation → Connected tools → Slack** and click **Connect**.
 </Step>
 <Step title="Allow in Slack">
   Slack opens. Pick the **channel** AdsEra should post to and click **Allow**.
@@ -30,7 +30,7 @@ Connect Slack to post AdsEra alerts to one channel as they happen. Your team the
 </Step>
 </Steps>
 
-AdsEra only asks Slack for permission to **post to that one channel**. It can't read your Slack messages.
+Connections set up before AdsEra added native Slack AI tools keep posting alerts; click **Connect** again to grant the updated permissions so **Ask AI** can use Slack too. The customer-facing agent (**Addy**) never gets read access to your Slack channels.
 
 ## Choosing the alerts
 
@@ -40,7 +40,7 @@ On the **Connection** tab, open the menu on the Slack card and choose **Edit**. 
 
 | Group | Alerts | On by default |
 | --- | --- | --- |
-| **Chats** | Addy or the Meta AI agent hands a chat to your team | ✓ |
+| **Chats** | Addy hands a chat to your team | ✓ |
 | | A new contact messages you for the first time | ✓ |
 | **Leads** | New Meta ad lead | ✓ |
 | | Addy scores a lead as hot | ✓ |
@@ -59,11 +59,21 @@ On the **Connection** tab, open the menu on the Slack card and choose **Edit**. 
 
 Each Slack message shows what happened and the key details (for example, the contact, template or task), with an **Open in AdsEra** link where there is one.
 
-### Let Addy alert your team
+### Used by agents (Addy & Ask AI)
 
 ![Used by agents on the Slack page: Addy on WhatsApp may alert your team.](/images/app/automations/slack-agents.png)
 
-On the **Used by agents** tab, choose whether [Addy](/help/ai/addy) may **Alert your team**. When it's on and Slack is connected, Addy posts an urgent alert to your channel by itself, without handing the chat over. Examples: a bulk order, a customer ready to pay right now, or a VIP. Hot leads Addy scores are posted automatically as **Addy scores a lead as hot**.
+On the **Used by agents** tab, choose exactly what each AI agent may do with Slack:
+
+| Agent | Group | What it does | Default |
+| --- | --- | --- | --- |
+| **Addy on WhatsApp** | **Alert your team** | Posts an urgent alert (bulk order, VIP, ready to pay) to your Slack channel without handing the chat over. Write-only: Addy can never read your Slack. | On |
+| **Ask AI** | **Channels** | Checks connection status and lists public channels (and private channels AdsEra was invited to). | Read |
+| **Ask AI** | **Read messages** | Reads up to 15 recent messages from a channel (auto-joins public channels; private channels need `/invite @AdsEra`; Slack limits reads to once a minute per workspace). | Read |
+| **Ask AI** | **Teammates** | Finds workspace teammates by name or email. | Read |
+| **Ask AI** | **Post messages** | Posts a message or summary to a Slack channel **only after you confirm it**. | Off |
+
+Hot leads Addy scores are also posted automatically under the **Addy scores a lead as hot** alert toggle.
 
 ### Pause or resume
 
@@ -86,13 +96,13 @@ Open the **⋮** menu on the card and choose **Pause alerts** to stop posting, o
 ## Removing the integration
 
 - **Pause:** choose **Deactive** on the Slack card. Nothing more is posted.
-- **Disconnect:** in Slack, open **Apps → Manage**, find **AdsEra** and click **Remove App**. Slack revokes AdsEra's access to the channel at once.
+- **Disconnect:** in Slack, open **Apps → Manage**, find **AdsEra** and click **Remove App**. Slack notifies AdsEra automatically and AdsEra deletes the workspace's stored Slack connection and credentials at once.
 
 Messages already posted stay in your Slack channel.
 
 ## Related
 
 <CardGroup cols={2}>
-<Card title="AI connectors" icon="plug-circle-bolt" href="/help/integrations/ai-connectors">Let Ask AI search Slack messages and post channel updates via the Slack AI connector.</Card>
+<Card title="Ask AI" icon="sparkles" href="/help/ai/ask-ai">Use Ask AI inside AdsEra to check Slack channels, teammates and post confirmed updates.</Card>
 <Card title="Addy" icon="robot" href="/help/ai/addy">Configure when Addy alerts your team or hands over chats.</Card>
 </CardGroup>
