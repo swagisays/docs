@@ -1,82 +1,92 @@
 ---
-title: 'The 360° Contact View'
-description: 'A complete guide to viewing, editing, and interacting with a contact using the all-in-one 360° profile view.'
+title: "A contact's page"
+description: "Everything about one person: their details, AI summary, activity, notes, tasks, calls, lists, form answers, media and ad leads."
 icon: 'address-card'
 ---
 
-The **Contact View** provides a complete, 360-degree profile of an individual in your audience. This is your central hub for understanding a contact's history, managing their information, and engaging with them across multiple channels. To access this view, simply click on any contact from your [Audience Lists](/help/audiance/audiance).
+A contact's page shows everything about one person in one place, so anyone on your team can pick up where the last person left off.
 
-![The main Contact View page.](https://sgp1.digitaloceanspaces.com/whatsera/a8eee178-f2b5-4832-9c4a-b158971bfe76_contact_view.png)
+**Where:** **Contacts → All contacts**, then click a person's name (or **View record** in the side panel). Prospects and the Inbox open the same page.
 
-The page is divided into two main sections: the **Contact Information Panel** on the left and the **Activity & Engagement Panel** on the right.
+![A contact's page: details on the left, tabs on the right.](/images/app/contacts/view-overview.png)
 
----
+## The left side: who they are
 
-## The Contact Information Panel
+| Part | What it does |
+| --- | --- |
+| **←** (Back to Contacts) | Back to the list. |
+| Name, labels, phone, email | Copy the phone or email with the copy icons. |
+| Round buttons | **WhatsApp** (opens their chat), **Email**, **Meeting**, **Add Note**, **Add Task**, **Log Call**. |
+| **About** | Every detail: name, email, phone, **Contact owner**, **Labels**, **Last activity**, **WhatsApp opt-in** and your fields. Click a detail to change it; it saves when you press Enter or click away. |
+| **Show all fields** | Shows empty and less-used fields too. Drag a field by its grip to move it up. |
 
-This left-hand panel contains all the stored data and properties associated with the contact.
+## Open in Prospects
 
-#### Profile Header
-- **Avatar, Name, and Contact Details:** At a glance, you can see the contact's name, phone number, and email address.
-- **Opt-in Status:** A toggle switch shows if the contact is currently subscribed to your communications.
-- **Labels:** Any labels you've assigned (e.g., `DEMO GIVEN`, `FOLLOW UP`) are displayed for quick context.
+**Open in Prospects** (top right) works this person as a lead: an AI brief, the next step and one-tap outcomes. See [Prospects](/help/sales/prospects).
 
-#### Quick Action Bar
-Beneath the header, a row of icons allows you to instantly engage with the contact:
-- **WhatsApp:** Opens the WhatsApp chat window to send a direct message.
-- **Mail:** Opens the email composer to send an email.
-- **Note:** Opens a modal to add a private note to the contact's timeline.
-- **Task:** Opens a modal to create and assign a task related to this contact.
-- **Call log:** Opens a modal to log a phone call you had with the contact.
+## The tabs
 
-#### Information Form
-This section is a scrollable form containing all of the contact's attributes.
-- **Default Fields:** Includes standard fields like `FIRSTNAME`, `LASTNAME`, `Email`, and `Phone`.
-  <Info>
-  The primary Email and Phone number are locked and cannot be edited directly, as they are unique identifiers for the contact.
-  </Info>
-- **Custom Attributes:** Displays any custom fields you have created (e.g., `LEAD_TYPE`, `LEAD_STATUS`).
-- **Lists & Labels:** Manage which lists the contact belongs to and add or remove labels.
-- **Subscriptions:** Manually subscribe or unsubscribe the contact from your WhatsApp and Email marketing.
+| Tab | What's in it |
+| --- | --- |
+| **Overview** | The **AI Summary**, **Recent Activity**, **Recent Notes**, **Recent Call Logs** and **Tasks**, each with a button to add one and **View all**. **Collapse all** folds the cards. |
+| **Activity** | Everything that happened, newest first: messages, emails, calls and meetings, notes, tasks, ad leads, deals and contact changes. Filter with the chips and **When**. |
+| **Notes** | Notes your team wrote. **Add Note**. |
+| **Tasks** | Follow-ups with a due date and who does them. **New Task**. Tick one to mark it done. |
+| **Calls** | Logged phone and WhatsApp calls. **Log Call**. |
+| **Lists (N)** | The lists they're in. |
+| **Form answers** | What they filled in your [forms](/help/sales/forms) and WhatsApp Flows. |
+| **Media** | Photos, videos and files from their WhatsApp chat. |
+| **Ad leads** | The Meta lead forms they filled, with the ad they came from. |
 
-Click the **Save** button at the top of this section to apply any changes you make to the contact's information.
+![The Activity tab.](/images/app/contacts/view-activity.png)
 
----
+![The Notes tab.](/images/app/contacts/view-notes.png)
 
-## The Activity & Engagement Panel
+![The Tasks tab.](/images/app/contacts/view-tasks.png)
 
-The right-hand panel is a tabbed interface that provides a complete history of all interactions and CRM-related activities for the contact.
+## The AI summary
+
+The **AI Summary** card reads their chats and history and gives:
+
+- a mood: **High Interest**, **Positive**, **Needs Attention**, **At Risk**, **Cold** or **Neutral**,
+- **Key insights** (budget, needs, dates they mentioned),
+- a **Recommended next action**.
+
+Click **Generate AI Summary** (or **Regenerate**) to make a new one after new messages. It uses AI credits and can be made once a day per contact.
+
+## Add a note, task or call
+
+<Steps>
+<Step title="Click the button">**Add Note**, **New Task** or **Log Call** (on Overview or its own tab, or the round buttons on the left).</Step>
+<Step title="Fill it in">A note: a title and what you learned. A task: what, when and who. A call: when, how long, the outcome and notes.</Step>
+<Step title="Save">It shows on the contact and in **Activity**. Tasks also show in your task list.</Step>
+</Steps>
+
+## Change their details
+
+Click any detail under **About**: type the new value, or pick from the choices, and press Enter. The owner is picked from your team; labels are ticked from your labels. Turn **WhatsApp opt-in** off when someone asks you to stop messaging them.
+
+![Changing a detail.](/images/app/contacts/view-edit.png)
+
+## FAQ
 
 <AccordionGroup>
-  <Accordion title="Activity">
-    This is a chronological timeline of every interaction you've had with the contact. It includes sent campaigns, status updates, notes, tasks, and conversations, giving you a complete historical record.
+  <Accordion title="Can I change someone's phone number?">
+    Yes, click **Phone** under About. The number must not belong to another contact.
   </Accordion>
-
-  <Accordion title="Notes">
-    A focused view of only the notes that have been added to the contact's profile. Use the **"Note" icon** in the Quick Action Bar to add a new note using a rich text editor. Notes are internal and not visible to the contact.
-
-    ![Adding a Note to a contact.](https://sgp1.digitaloceanspaces.com/whatsera/5ca28db3-3561-41f6-8c45-4553341483a0_create_note.png)
+  <Accordion title="Why is Regenerate grey?">
+    A summary can be made once a day per contact. Hover over it to see when the next one is possible.
   </Accordion>
-
-  <Accordion title="Tasks">
-    View all tasks associated with this contact. Click the **"Task" icon** to create a new task. You can set a title, status (`To-do`, `In Progress`, `Done`), schedule a due date, and add a detailed description.
-
-    ![Creating a Task for a contact.](https://sgp1.digitaloceanspaces.com/whatsera/2165a602-0507-4273-a46d-df36b8347e16_create_task.png)
-  </Accordion>
-
-  <Accordion title="Call logs">
-    Keep a record of your phone conversations. Click the **"Call log" icon** to open a modal where you can log the call's direction (incoming/outgoing), status (completed, missed), start time, and duration, along with a detailed description.
-    ![Creating a Call Log for a contact.](https://sgp1.digitaloceanspaces.com/whatsera/f430f09b-bae9-4a87-8ac6-254c6e28f889_create_call_log.png)
-
-  </Accordion>
-
-  <Accordion title="Lists">
-    See a simple list of all the contact lists this person is a member of.
+  <Accordion title="Where do I see their WhatsApp messages?">
+    Click the WhatsApp button under their name: their chat opens on the right of the page.
   </Accordion>
 </AccordionGroup>
 
-#### Starting a Conversation
-- **Clicking the WhatsApp icon** opens a side panel chat window, showing the entire conversation history with that contact. You can type a message, attach media, or use **Templates** and **Snippets** to reply instantly.
-![WhastApp Drawer](https://sgp1.digitaloceanspaces.com/whatsera/4961a115-7209-4fe2-9a14-aa6b59969275_chat_drawer.png)
-- **Clicking the Mail icon** opens a full-featured email composer, pre-filled with the contact's email address, allowing you to write and send a direct email.
-![Compose Email](https://sgp1.digitaloceanspaces.com/whatsera/5e1919f2-3fc2-453e-958c-a209bb5cdda1_compose_email.png)
+## Related
+
+<CardGroup cols={2}>
+  <Card title="All contacts" icon="users" href="/help/audiance/audiance" />
+  <Card title="WhatsApp opt-in" icon="bell-slash" href="/help/audiance/opt-in" />
+  <Card title="Prospects" icon="bullseye" href="/help/sales/prospects" />
+  <Card title="Tasks" icon="list-check" href="/help/sales/tasks" />
+</CardGroup>

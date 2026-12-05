@@ -15,15 +15,13 @@ The Zoom integration lets AdsEra create meetings in your own Zoom account:
 
 AdsEra only works with meetings it creates. It never reads your recordings, meeting chat, transcripts, participant lists or Zoom contacts, and it never stores the host's start link.
 
----
-
 ## Adding the app
 
 ### Before you begin
 
 <Steps>
 <Step title="An AdsEra account">
-  You need an AdsEra account at [app.adsera.in](https://app.adsera.in) with access to **Marketplace** (the Automation permission). Account owners and admins have it by default.
+  You need an AdsEra account at [app.adsera.in](https://app.adsera.in) with access to **Connected tools** (the Automation permission). Account owners and admins have it by default.
 </Step>
 <Step title="A Zoom account">
   Any Zoom account that can schedule meetings. Meetings are created in the account you sign in with, under that user's Zoom plan and its limits (for example, the meeting length limit on free Zoom accounts).
@@ -35,11 +33,11 @@ AdsEra only works with meetings it creates. It never reads your recordings, meet
 
 ### Connect from AdsEra
 
-1. Log in to [AdsEra](https://app.adsera.in) and open **Marketplace → Zoom** (or go straight to [app.adsera.in/dashboard/marketplace/zoom](https://app.adsera.in/dashboard/marketplace/zoom)).
+1. Log in to [AdsEra](https://app.adsera.in) and open **Automation → Connected tools → Zoom** (or go straight to [app.adsera.in/dashboard/marketplace/zoom](https://app.adsera.in/dashboard/marketplace/zoom)).
 2. Click **Connect Zoom Account**.
 3. Zoom opens its sign-in page. Sign in with the Zoom account you want AdsEra to use.
 4. Zoom shows what AdsEra is asking for. Review it and click **Allow**.
-5. Zoom sends you back to AdsEra and you see **"Zoom connected"**. Your Zoom account appears in the list with the status **active**.
+5. Zoom sends you back to AdsEra and you see **"Zoom connected"**. Your Zoom account appears in the list with the status **Connected**.
 
 ![The Zoom page in AdsEra with one connected Zoom account](/images/zoom/zoom-connected.png)
 
@@ -65,15 +63,13 @@ Once the app is listed, you can also start from Zoom:
 
 Your Zoom login tokens are encrypted (AES-256-GCM) and are never shown in the app or sent to AI models.
 
----
-
 ## Using the app
 
 ### Let Addy book Zoom meetings in WhatsApp
 
 <Steps>
 <Step title="Set your booking hours">
-  On **Marketplace → Zoom**, click **Booking for Addy** next to the Zoom account. Set:
+  On **Automation → Connected tools → Zoom**, click **Booking for Addy** next to the Zoom account. Set:
   - **Hours**: tick the days and set *From* and *To*, or tick **Use Addy's business hours**.
   - **Timezone** (empty uses Addy's timezone).
   - **Meeting length**, **Gap between meetings** and **Minimum notice**, in minutes.
@@ -93,6 +89,10 @@ Your Zoom login tokens are encrypted (AES-256-GCM) and are never shown in the ap
 </Steps>
 
 ### Use Zoom with Ask AI
+
+At the bottom of the Zoom page, **Used by agents** sets what Addy and Ask AI may do with Zoom. Anything that creates, moves or cancels a meeting can be switched off here.
+
+![The Zoom page: the connected account with Booking for Addy, Rename and Disconnect, and Used by agents below.](/images/app/automations/zoom-agents.png)
 
 Ask AI is the assistant button at the top of every AdsEra page. With Zoom connected, you can ask things like:
 
@@ -137,15 +137,13 @@ Turn on the last two only if you want Ask AI to change meetings. Ask AI confirms
 
 Still stuck? Email [contact@adsera.in](mailto:contact@adsera.in) with your AdsEra account email and what you see.
 
----
-
 ## Removing the app
 
 You can disconnect from AdsEra or remove the app from Zoom. Either way does the same thing.
 
 ### Disconnect in AdsEra
 
-1. Open **Marketplace → Zoom**.
+1. Open **Automation → Connected tools → Zoom**.
 2. Click **Disconnect** next to the Zoom account.
 3. Confirm. You see **"Disconnected and deleted"**.
 
@@ -163,9 +161,7 @@ You can disconnect from AdsEra or remove the app from Zoom. Either way does the 
 - **Meetings already created stay in your Zoom account**, and their join links keep working. Cancel them in Zoom if you no longer want them.
 - AdsEra keeps the record of meetings it booked (time, topic, join link and the customer's name and phone) so your chat history still makes sense. To have all your Zoom-related data deleted, email [contact@adsera.in](mailto:contact@adsera.in). We complete deletion within 1 day.
 
-To use Zoom again later, connect it as new from **Marketplace → Zoom**.
-
----
+To use Zoom again later, connect it as new from **Automation → Connected tools → Zoom**.
 
 ## Privacy and support
 
