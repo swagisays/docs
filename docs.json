@@ -200,7 +200,7 @@
             ]
           },
           {
-                        "group": "Reports",
+            "group": "Reports",
             "pages": [
               "help/reports/index",
               "help/reports/create",
