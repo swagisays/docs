@@ -1,86 +1,93 @@
 ---
 title: 'Forms'
-description: 'Make a form, share its link on WhatsApp, Instagram, your website or a QR code, and turn every answer into a contact with the lists and labels you choose.'
+description: 'Build a form by drag and drop, save every answer to your contact properties, share it by link, QR code, your website or WhatsApp, and see every submission.'
 icon: 'file-pen'
 ---
 
-A **form** is a web page with your questions that anyone can fill in, no app or login needed. Every answer becomes a contact in AdsEra, joins the lists you pick and gets the labels you pick. Real estate example: a "Book a free site visit" form in your Instagram bio and on a QR code at your site office.
+A **form** is a web page with your questions that anyone can fill in, no app or login needed. Every answer becomes a contact in AdsEra, joins the lists you pick and gets the labels you pick. Real estate example: a "Book a free site visit" form in your Instagram bio, on your website and on a QR code at your site office.
 
 **Where:** **Contacts → Forms**. [Open it →](https://app.adsera.in/dashboard/forms/list)
-
-![Your forms.](/images/app/contacts/forms.png)
 
 ## The forms list
 
 | Column | What it shows |
 | --- | --- |
-| **Name** | The name your team sees. |
-| **Created** | When it was made. |
-| **Adds them to lists** | The lists everyone who fills it joins. |
-| **Gives them labels** | The labels they get. |
-| **⋮** | **Open form**, **Copy link**, **Edit**, **Delete**. |
+| **Form** | The name your team sees, and **Paused** when it isn't taking answers. Click it to open the builder. |
+| **Submissions** | How many times it was filled in. Click the number to see the answers. |
+| **Last submission** | When someone last filled it in. |
+| **Adds to lists** / **Gives labels** | What everyone who fills it in gets. |
+| **⋮** | **Edit**, **Preview**, **Share**, **Submissions**, **Duplicate**, **Pause** / **Make live**, **Delete**. |
 
-With no forms yet the page says **No forms yet** with a **New form** button.
+Search by name, or narrow the list with **Live**, **Paused**, **Has submissions** and **No submissions**. **Filters** adds the list or label a form gives, the owner of the contacts it brings in, when it was created and the template it started from. **Sort** puts the latest submission, the most submissions, the newest or A–Z first.
 
-![Forms before you make one.](/images/app/contacts/forms-empty.png)
+Switch to **Previews** (top right) to see a small picture of every form. Click a picture, the eye on a row or **⋮ → Preview** to open the form at the side: fill it in on a computer or phone view (nothing is saved), see its submissions and how often it was opened, then **Edit** or **Share** it.
 
 ## Make a form
 
 <Steps>
-<Step title="Click New form">Top right. The **New form** panel opens.</Step>
-<Step title="Name and title">**Form name** is for your team ("Site visit request"). **Title people see** is the heading on the form ("Book a free site visit"). **Description (optional)** is a line under it.</Step>
-<Step title="Add your questions">**Add a field** lists your contact fields; each question saves into one (First name, City, Budget, Site visit date…). Drag a row to move it. Switch on **Required** for questions people must answer. Phone or Email must stay on the form.</Step>
-<Step title="Everyone who fills it in">Pick the **lists** they join and the **labels** they get.</Step>
-<Step title="Click Create form">It shows in the list.</Step>
+<Step title="Click New form">Pick a ready-made form: Contact us, Book a demo, Get a quote, Event registration, Admission enquiry, Property enquiry, Clinic appointment, Feedback, Callback request, or **Blank form**. Fields that match your contact properties (First name, City…) are linked to them already.</Step>
+<Step title="Build">The left side lists what you can add. Drag a field onto the form, or click it to add it at the end. Drag fields on the form to reorder them.
+- **Contact**: Email and Phone. A form needs at least one, so the answer can become a contact.
+- **Your properties**: saves the answer on the contact (City, Budget…). **New** makes a property on the spot.
+- **Questions (answer only)**: short or long answer, number, date, pick one, pick many, yes or no, an agree box. Kept with the submission, not on the contact.
+- **Layout**: a heading, a note or a divider.</Step>
+<Step title="Change a field">Click it on the form. On the right: its label, placeholder, help text, options, **Required**, **Width** (two half-width fields sit side by side), and **Save answers to**, which picks the contact property for the answer. Type a new name there and choose **Create property** to make one. A **hidden** field sends a fixed value with every answer, like the campaign name.</Step>
+<Step title="Pages and questions that depend on answers">Drag **Page break** (under Layout) where a new page should start: people see one page at a time with **Next**, **Back** and a progress bar, and each page is checked before they move on. Give a field a rule under **Show only when** (like "show *Budget* only when *Looking to* is *Buy*"): it appears only for that answer, and isn't required when it's hidden.</Step>
+<Step title="Settings">After they submit: a thank-you message, or a page to open. The **lists**, **labels** and **owner** they get (leave the owner empty to use your lead handover rule). The **Lead source** it fills in when the contact has none. Whether to keep the campaign details (`utm_source`, `utm_campaign`…) from the link.</Step>
+<Step title="Design">Button colour, logo, cover image and button text, with a live preview.</Step>
+<Step title="Preview, then Create form">**Preview** shows it on a computer or a phone; fill it in to check it (nothing is saved). Click **Create form**.</Step>
 </Steps>
-
-![New form.](/images/app/contacts/form-new.png)
-
-To ask something new (like "Preferred visit day"), first make a field for it in [Fields](/help/audiance/attribute), then add it to the form.
 
 ## Share it
 
-Open the form's **⋮** menu:
+Open the **Share** tab (or **⋮ → Share** in the list):
 
-- **Copy link** copies the form's address (`https://app.adsera.in/form/…`). Paste it in a WhatsApp message or status, your Instagram bio, your website, or turn it into a QR code.
-- **Open form** shows it exactly as people see it.
+- **Link and QR code**: copy the link for WhatsApp, Instagram or an SMS; download the QR code for flyers and counters.
+- **On your website**: paste the embed code where the form should appear. It fits its height to the form.
+- **Popup button**: paste it once before `</body>` for a button in the corner of every page that opens the form. Any link or button with `data-adsera-open="<form id>"` opens it too.
+- **On WhatsApp**: a ready message with the link, and **Share on WhatsApp**.
 
-![A form's menu.](/images/app/contacts/form-menu.png)
+Links that carry `utm_source`, `utm_campaign` and the like keep those details with each answer, so you can see which campaign brought each person.
 
-![The form as people see it.](/images/app/contacts/public-form.png)
+## Copy to and from WhatsApp forms
+
+A **WhatsApp form** opens inside the chat, no link to tap. You can copy one way or the other; the copy is a separate form, so changing one later doesn't change the other.
+
+- **AdsEra form → WhatsApp form**: **⋮ → Make a WhatsApp form** in the list (or the **Share** tab), pick the WhatsApp number. It's made as a draft in **WhatsApp → Forms**: open it, check it, then **Publish**. Its answers save to the same contact properties. Hidden fields, dividers and show-only-when rules don't carry over (WhatsApp forms are one screen); the dialog lists what changed.
+- **WhatsApp form → AdsEra form**: in **WhatsApp → Forms**, **⋮ → Make an AdsEra form**. Questions whose label matches a contact property (like "City") save to it; the rest are kept as answers only. It starts **Paused** so you can check it first.
+
+Any WhatsApp form can save its answers to contact properties: in the WhatsApp form editor, **Save answers to contact properties** picks a property for each question. Answers fill only empty properties.
+
+## See the answers
+
+The **Submissions** tab lists every answer with the contact, whether they were **New** or **Existing**, and the campaign they came from. Search the answers, filter by date, new or existing, and campaign, then **Export CSV** for exactly what's shown. Click a row to open the contact.
+
+Each person's answers are also on their contact's **Form answers** tab. See [A contact's page](/help/audiance/view).
 
 ## What happens when someone fills it in
 
-- **New person** (phone and email not in AdsEra): a new contact is made with their answers, the lists and the labels.
-- **Someone you already have** (same phone or email): their contact gets the lists and labels, and answers for fields that were empty. Details they already have are **not** changed, so a stranger can't overwrite a customer's details by typing their phone number.
-- Their answers show on the contact's **Form answers** tab. See [A contact's page](/help/audiance/view).
-- They see the thank-you message and can close the page.
+- **New person** (phone and email not in AdsEra): a new contact is made with their answers, the lists, the labels and the owner.
+- **Someone you already have** (same phone or email): their contact gets the lists and labels, and answers for properties that were empty. Details they already have are **not** changed, so a stranger can't overwrite a customer's details by typing their phone number.
+- AdsEra checks every answer again on the server (required, email, phone, options), so a broken or tampered page can't save bad data.
+- They see the thank-you message, or go to the page you chose.
 - A workflow that starts with **A form is submitted** can send them a WhatsApp in seconds. See [Workflows](/help/automation/workflows).
 
-## Edit or delete
+## Pause, duplicate or delete
 
-- **Edit** changes the name, title, questions, lists and labels. The link stays the same.
-- **Delete** removes the form; its link stops working. Contacts it already made stay.
+- **Pause** stops new answers; people see that the form isn't taking answers. The link keeps working for when you **Make live** again.
+- **Duplicate** makes a paused copy to change.
+- **Delete** removes the form; its link and website code stop working. Contacts it already made stay.
 
 ## Troubleshooting
 
 | What you see | Why | What to do |
 | --- | --- | --- |
-| "Give the form a name" / "Add the title people see" | One of them is empty. | Fill both. |
-| "At least one field is required" | No questions. | Add Phone or Email at least. |
-| The question you want isn't in **Add a field** | There's no field for it yet, or it's already on the form. | Make the field in Fields & settings. |
+| "Add Email or Phone" | The form has no way to reach the person. | Add Email or Phone from **Contact**. |
+| "… needs at least two options" | A pick-one or pick-many question has fewer than two options. | Add options on the right. |
+| "Give the form a name" / "Give the form a title" | One of them is empty. | Name it in **Settings**; click the title on the form to change it. |
+| A field shows **Property deleted** | Its contact property was deleted. | Pick another property under **Save answers to**, or remove the field. |
+| People see "not taking answers" | The form is paused. | **Make live** from the list or the switch in Settings. |
 | Someone filled it but their old details didn't change | Existing details are never overwritten by a form. | Change them on the contact. |
-
-## FAQ
-
-<AccordionGroup>
-  <Accordion title="Can I put the form on my website?">
-    Yes: link to it from a button, or paste the link where your website builder lets you add one.
-  </Accordion>
-  <Accordion title="Do form leads get a WhatsApp automatically?">
-    Only if you build a workflow that starts with **A form is submitted**. Without one, they just become contacts.
-  </Accordion>
-</AccordionGroup>
 
 ## Related
 
