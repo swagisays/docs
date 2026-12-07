@@ -1,20 +1,62 @@
 ---
-title: 'Orders: payments you asked for'
-description: 'Every payment request sent from a deal or a chat (WhatsApp Pay Now or a payment link), with what was paid, in one list.'
+title: 'Orders'
+description: 'Every order (from a WhatsApp cart, Addy’s checkout or added by hand) with its steps, delivery, payment and history, plus every payment you asked for.'
 icon: 'receipt'
 ---
 
-**Orders** lists every payment you asked a customer for, from a deal or from a chat: as a **WhatsApp Pay Now** card or a **payment link**. It shows the totals requested, paid and pending, and each request's status.
+**Orders** has two tabs:
 
-Use it at the end of the day to see what came in, chase what's pending, and export the list for your accountant.
+- **Orders**: everything customers bought. A cart sent from your WhatsApp catalog becomes an order by itself, so does a checkout through Addy, and you can add one by hand. Each order moves through your **order steps** (like Placed → Confirmed → Packed → Shipped → Delivered), and each step can message the customer on WhatsApp.
+- **Payment requests**: every payment you asked for, from a deal, a chat or an order, and whether it was paid.
 
-**Where:** **Sales → Orders**. [Open it →](https://app.adsera.in/dashboard/crm/orders) It's the same list as **WhatsApp → WhatsApp Payments → Requests**.
+**Where:** **Sales → Orders**. [Open it →](https://app.adsera.in/dashboard/crm/orders)
 
-![Sales → Orders.](/images/app/sales/orders.png)
+## The Orders tab
 
-<Note>Orders customers place from your WhatsApp catalog (the cart in the chat) are in **WhatsApp → WhatsApp Commerce → Orders**. The blue bar at the top of the page links there.</Note>
+| Part | What it does |
+| --- | --- |
+| Step tabs (**All**, **Placed**, **Confirmed**…) | One per order step, with how many orders are at it. |
+| **Search orders, customers or items** | Type `#1042` for that order, or a name, phone or item. |
+| **Any source** | WhatsApp cart, Addy checkout, Added by hand, API. |
+| **Any payment** | Not asked, Unpaid, Part paid, Paid. |
+| Each row | Order number and when it came in, customer, items, total, payment and step. Click to open it. |
+| Tick boxes | Select orders, pick **Move to…**, and **Move**. Untick **Message the customers** to move them quietly. |
 
-## Read the list
+## An order's page
+
+| Part | What it does |
+| --- | --- |
+| **Mark as …** | Moves the order to its next step (the main button). **Move to** picks any step. |
+| **Message the customer when it moves** | On: the customer gets that step's message on WhatsApp. Off: nothing is sent. |
+| **Items** | What they bought and the total. |
+| **Payment** | Its payment requests and what was paid. **Collect payment** sends a WhatsApp Pay card or a payment link; AdsEra opens a deal for the order the first time, to track the money. |
+| **Delivery** | Address, courier, tracking number and link. **Save** keeps them. |
+| **Customer** | Their details, **Open contact** and **Chat**. |
+| **History** | Every move, who made it, whether the customer was messaged, and notes. Type in **Add a note to the next move** first to add one. |
+
+<Note>WhatsApp only lets you message someone freely within 24 hours of their last message. Outside it, the order still moves, and its History says the message wasn't sent.</Note>
+
+## Order steps
+
+Click **Order steps** at the top of the page.
+
+- **Products I ship**: Placed → Confirmed → Packed → Shipped → Delivered, plus Cancelled and Returned.
+- **Services**: Placed → Confirmed → Done, plus Cancelled.
+- **My own**: rename, reorder, add or remove steps (2 to 12). Each step **Means** still going, completed or cancelled.
+
+Each step's **Message to the customer** is sent when an order reaches it; leave it empty to send nothing. `{number}`, `{name}`, `{items}`, `{total}` and `{tracking}` are filled in for each order. A step that still has orders can't be removed: move them first.
+
+## Add an order by hand
+
+<Steps>
+<Step title="Click New order">Pick the **Customer**.</Step>
+<Step title="Add the items">Pick a product or type a name, then the quantity and price. **Add an item** for more.</Step>
+<Step title="Click Add order">It opens. Adding it doesn't message the customer: move it to the next step to tell them.</Step>
+</Steps>
+
+## The Payment requests tab
+
+### Read the list
 
 | Part | What it shows |
 | --- | --- |
@@ -37,11 +79,7 @@ Use it at the end of the day to see what came in, chase what's pending, and expo
 
 ## Ask for a new payment
 
-<Steps>
-<Step title="Click Collect a payment">It opens **Sales → Deals**.</Step>
-<Step title="Open the deal">Click the deal, then **Collect payment** under **Payments**.</Step>
-<Step title="Send it">Pick the amount and send. See [Collect a payment for a deal](/help/crm/deal-payments).</Step>
-</Steps>
+From an order: open it and click **Collect payment**. From a deal: open it in **Sales → Deals**, then **Collect payment** under **Payments**. See [Collect a payment for a deal](/help/crm/deal-payments).
 
 In a chat you can also click **Collect payment** in the chat's tools: it makes a deal and sends Pay Now in one step.
 
@@ -51,7 +89,7 @@ In a chat you can also click **Collect payment** in the chat's tools: it makes a
 
 ## Who sees what
 
-Team members see the requests for deals they may see (their role's deal access).
+Team members see the orders of contacts they may see, and the requests for deals they may see (their role's access).
 
 ## Questions
 

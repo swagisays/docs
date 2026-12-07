@@ -35,9 +35,30 @@ The number on each tab is how many. The Overdue number turns red when something 
 | **Any priority** | Only High, Medium or Low. |
 | **Search tasks** | Finds tasks by their words. |
 
-Each row shows the title, the contact and deal it's about (click to open them), when it's due (red when late), the owner, the people involved and the status. High and Low priority show a small flag; Medium shows nothing. Click a row to open the task.
+Each row shows the title, the contact and deal it's about (click to open them) and when it's due (red when late). **Pending** tasks say so under the title; High and Low priority show a small flag. With **Everyone's**, an **Owner** column shows whose each task is. On the **Today** tab, a red line tells you how many tasks are overdue from before today, with **Show them**. Click a row to open the task.
 
-**Add one fast:** type in **Add a task and press Enter** at the top of the list. It's due today at 6 PM (tomorrow at 10 AM from Upcoming) and it's yours. Click **Add details** instead to open the full window with the title filled in.
+**Add one fast:** type in the box at the top of the list, the way you'd say it, and press **Enter** (or click **Add**). Under the box, **Try:** shows what it understands; click one to add it to the box. As you type, **Will add:** shows what it understood:
+
+| You type | It reads |
+| --- | --- |
+| `Call Ravi tomorrow 5pm !high` | A **Call**, tomorrow at 5 PM, high priority |
+| `WhatsApp @priya the brochure friday` | A **WhatsApp** task for the contact Priya (when one contact matches), Friday at 10 AM |
+| `Send the quote in 2 hours` | Due two hours from now |
+| `Site visit 12 dec 4:30pm` | A **Meeting** on 12 December at 4:30 PM |
+| `Renew by eod` | Today at 6 PM |
+
+Without a day it's due today at 6 PM (tomorrow at 10 AM from Upcoming). It's always yours. Click **Add details** instead to open the full window with the title filled in.
+
+### Board and Calendar
+
+**List**, **Board** and **Calendar** (top right of the card) show the same tasks three ways:
+
+- **Board**: a column per status (To-do, Pending, Completed). Drag a card to change its status.
+- **Calendar**: a month with each task on its due day. Drag a task to another day to move it (the time stays). The arrows show other months.
+
+### Many at once
+
+Click **Select**, tick the tasks, then **Mark as done**, **Move to tomorrow**, **Move to next week**, or **Give to…** someone. Tasks you aren't allowed to change are skipped, and you're told how many.
 
 
 
@@ -50,17 +71,21 @@ Each row shows the title, the contact and deal it's about (click to open them), 
 | Field | What to put | Required? |
 | --- | --- | --- |
 | **What needs to be done?** | The title: "Send the location pin before the site visit". | Yes |
+| Type | **To-do**, **Call**, **WhatsApp**, **Email** or **Meeting**. It shows as an icon on the task and gives it a one-click action. | No (To-do) |
+| **Checklist** | Steps inside the task. Press Enter for the next one; tick them off as you go. | No |
 | **Notes** | Steps, links, anything the person needs. | No |
 | **Attach a file** | A brochure, an agreement, a photo. Pick from your files or upload one. | No |
 | **For a contact** | The person it's about. The task shows on their record too. | No |
 | **Status** | **To-do** (not started), **Pending** (started or waiting on someone) or **Completed**. | Yes (To-do by default) |
 | **Priority** | **High**, **Medium** or **Low**. | Yes (Medium by default) |
 | **Due** | **Today**, **Tomorrow**, **Next week**, or a **Due date** and time. | Yes |
+| **Remind** | At the due time, 15 minutes, 1 hour or 1 day before. Pick several. | No (your usual reminder) |
+| **Repeat** | Every day, week or month. When it's done, the next one is made for the next date. | No |
 | **Owner** | The person who does it. You by default. | Yes |
 | **Also involved** | People who help or should know. | No |
 
 </Step>
-<Step title="Click Add task">The owner and the people involved get a notification in AdsEra and an email, and a reminder when it's due.</Step>
+<Step title="Click Add task">The owner and the people involved get a notification in AdsEra (and an email, and a Slack message when Slack is linked), and reminders at the times picked.</Step>
 </Steps>
 
 A task made from a deal or a lead is linked to it: you see its name in a chip under the title.
@@ -68,13 +93,52 @@ A task made from a deal or a lead is linked to it: you see its name in a chip un
 ## Work through your tasks
 
 - Click the **circle** at the start of a task to mark it done. Click again to undo.
-- Click a task to see everything about it. **⋮ → Edit** changes it: change anything and click **Save changes**. The people involved are told.
+- Click a task to open it on the right:
+  - **Mark as done**, and its one-click action: **Call** dials the contact, **Open the chat** opens WhatsApp, **Email** opens your mail app.
+  - Tick off its **Checklist**.
+  - **Comments**: write an update or a question, **@ Mention someone** to tell them, and **Reply** to start a thread under a comment. Replies written in the task's Slack thread show here too, marked "from Slack".
+  - **History**: every change, who made it and when.
+  - **Edit** opens the full window.
+- **⋮ → Edit** on a row opens the full window directly.
 - **⋮ → Delete** asks "Delete "…"? This cannot be undone." Click **Delete**.
 
 
-## Task emails
+## Notifications, Slack and the morning list
 
-**Task emails** next to **New task** turns task emails on or off for you: **Email me about tasks** (assigned, due and status changes). The bell in AdsEra keeps working either way. **All notification settings** opens the rest of your notifications.
+Your own settings are in **Settings → Notifications** (or **Notifications** next to **New task**).
+
+**Your channels** sets up where things can reach you: your email, your Slack (linked by your email, or enter your Slack email), and **your own WhatsApp number** with its country code.
+
+**What reaches you** is a grid: for each kind of notification, tick **Email**, **Slack** or **WhatsApp**. The bell in AdsEra always gets everything. A dash means that channel isn't set up yet.
+
+| Group | Notifications |
+| --- | --- |
+| Tasks | A task is given to you · reminders · status changes · comments and @mentions · the morning list (8 AM) |
+| Chats and leads | A contact is given to you · a new message in your chats (at most once per chat every 10 minutes) · Addy hands a chat to you · a lead turns hot · a new ad lead · someone new messages you |
+| Deals and meetings | A meeting is booked · a pipeline rule tells you (a stuck deal, a stage's "Tell the owner") |
+| Your account (admins) | WhatsApp account updates · Meta ads updates · AI credits running low |
+
+**Reminders → New tasks remind me** sets the reminder a task gets when it doesn't set one.
+
+### WhatsApp alerts and the alert template
+
+WhatsApp alerts go from one of your company's numbers to each person's own number. Meta lets a business message someone freely only within 24 hours of their last message; after that, alerts need an approved template.
+
+An admin sets this up once in **Settings → Notifications → Team WhatsApp alerts**:
+
+<Steps>
+<Step title="Send alerts from">Pick the number alerts come from.</Step>
+<Step title="Create alert template">AdsEra sends Meta a Utility template ("You have a new update in AdsEra: …"). Its status shows here: **Waiting for Meta**, then **Approved** (usually within minutes). If Meta rejects it, its reason shows with **Make it again**. Or pick one of your own approved Utility templates with one blank.</Step>
+<Step title="Your team's numbers">Each person's alert number. Fill in missing ones; **Turn on** switches on their main WhatsApp alerts (tasks given to them, reminders, contacts given to them, Addy handoffs).</Step>
+</Steps>
+
+### Tasks in Slack
+
+When your company has connected [Slack](/help/integrations/slack), AdsEra finds you there by your email (or link it in Settings → Notifications). Then:
+
+- Task messages come to you as a **direct message from AdsEra**, with **Mark done**, **In 1 hour**, **Tomorrow** and **Open** buttons. Clicking them changes the task in AdsEra, as you.
+- Reply in a task's Slack thread: the reply becomes a comment on the task, and comments made in AdsEra appear in that thread.
+- Type **/adsera tasks** to see what's due today and overdue, or **/adsera task Call Ravi tomorrow 5pm** to add one.
 
 
 ## When there are no tasks
@@ -87,7 +151,11 @@ Each tab says so ("Nothing due today", "Nothing overdue"…), with an **Add a ta
 | What you see | What to do |
 | --- | --- |
 | "Give the task a title" | The title is required. |
-| A teammate didn't get the email | They may have turned task emails off (**Task emails** on their Tasks page). The bell still shows it. |
+| A teammate didn't get the email | They may have unticked it in Settings → Notifications. The bell still shows it. |
+| WhatsApp alerts don't arrive | Check your number in Settings → Notifications, and ask an admin to check the alert template there is **Approved**: until it is, alerts only reach people who messaged the number in the last 24 hours. |
+| "AdsEra doesn't know who you are yet" in Slack | Your Slack email differs from your AdsEra email. Link it in Settings → Notifications. |
+| "You can't change this task" in Slack | Only its owner, the people on it, whoever made it, or an admin can change it, in Slack as in AdsEra. |
+| Slack thread replies don't reach the task | An admin needs to reconnect Slack once (Marketplace → Slack): AdsEra asks for one more permission for threads. |
 | I don't see Everyone's tasks | Only admins and team members who see all records have it. |
 
 ## FAQs

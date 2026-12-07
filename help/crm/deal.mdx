@@ -16,13 +16,16 @@ A **deal** is one chance to sell: one person, what they want to buy, how much it
 
 | Part | What it does |
 | --- | --- |
-| Pipeline tabs (**Home sales**, **Rentals**…) | One tab per pipeline. Click to switch. |
+| Pipeline tabs (**Home sales**, **Rentals**…) | One tab per pipeline (the default first; archived ones are hidden). Click to switch; **+** adds a pipeline. |
 | **List** / **Board** / **Calendar** | Three ways to see the same deals (below). |
+| **Stages and rules** | Opens this pipeline's stages and the rules that move deals along ([Pipelines](/help/crm/pipeline)). |
 | **New deal** | Adds a deal. |
 | **Open** | The money in all open deals, and how many. |
 | **Won this month** | Deals won since the 1st of this month. |
 | **Overdue** | Open deals past their close date. Click to show only those. |
 | **Closing in 7 days** | Open deals due today or in the next 7 days. Click to show only those. |
+| **Likely this month** | Each open deal closing this month, times its stage's chance of winning, added up. Below it: the same for all open deals. |
+| The chips under the money | What needs you: deals **with no next step** (no task or meeting planned), **stuck too long**, **with a payment link unpaid for 3+ days**, and that **had a meeting but not moved on**. Click one to see only those deals; **Show all** goes back. When nothing needs you, it says so. |
 | **Show all deals** + **Add a filter** | A filter you build as a sentence. Starters: **Mine**, **Overdue**, **Closing in 7 days**, **Over ₹50,000**, **New this month**. |
 | **Search deals** | Finds deals by name. |
 
@@ -38,10 +41,13 @@ A column per stage, left to right, with how many deals and their total. The thin
 
 - **Due 02 Dec**: its close date,
 - **Overdue** in red when the close date has passed,
-- **9d idle** when nothing changed for a week or more (red after two weeks),
-- **No close date** when none is set.
+- **Stuck 9d** in red when it has sat in its stage longer than the stage allows (set in Pipelines),
+- **No close date** when none is set,
+- **No next step** when no task or meeting is planned for it.
 
-Drag a card to another column to move the deal. It saves at once; if saving fails it goes back.
+Point at a column's name to see why that stage exists.
+
+Drag a card to another column to move the deal. It saves at once; if saving fails it goes back. When the stage needs something first (a value, products, a close date), you're told what, with **Open deal** to add it. After a move, if the deal has nothing planned, **Plan next step** opens a task for it.
 
 ![The board.](/images/app/sales/deals-board.png)
 </Tab>
@@ -61,21 +67,16 @@ A month with each open deal on its close date. Drag a deal to another day to cha
 
 <Steps>
 <Step title="Click New deal">The **New deal** panel opens on the right.</Step>
-<Step title="Title and Description">
-**Title**: like "3BHK Baner – Ravi Kumar", so it's clear on the board. **Description**: one line on what they want, budget or timing. Both are required.
-
-![The New deal panel.](/images/app/sales/deal-new.png)
-</Step>
-<Step title="Contact">Type a name or number and pick the person. Their chats, calls and notes show on the deal.</Step>
-<Step title="Pick the pipeline and stage">
-Click the box, pick the pipeline, then the stage the deal is at now.
-
-![Pick the pipeline, then the stage.](/images/app/sales/deal-new-stage.png)
-</Step>
-<Step title="Close date">When you expect to close. Past it, the deal shows as Overdue.</Step>
-<Step title="Products">Pick what they're buying (see the table below). The total adds up by itself. No products? Type the **Deal value**.</Step>
-<Step title="Click Create">The deal shows on the board in its stage.</Step>
+<Step title="Pick the contact">Type a name, phone or email and pick who's buying. The **Deal name** fills in with their name; change it if you like, for example "3BHK Baner, Ravi Kumar".</Step>
+<Step title="Pipeline and stage">The default pipeline and its first stage are picked for you. Change either from the lists.</Step>
+<Step title="Expected to close">Set to 30 days from today; change it to when you think they'll decide. Past it, the deal shows as Overdue.</Step>
+<Step title="Notes and products (optional)">Add a line about what they want, and the products they're buying (see the table below). The total adds up by itself.</Step>
+<Step title="Click Add deal">The deal shows on the board in its stage. If the stage has rules, they run now (a task, a payment link…).</Step>
 </Steps>
+
+### Next step
+
+At the top of an open deal, **Next step** shows its nearest open task and when it's due. When nothing is planned it turns yellow with **Plan next step**. Under it: how long the deal has been in its stage, in red once it's past the days the stage allows.
 
 ### Products on a deal
 
@@ -122,7 +123,8 @@ Click a card (or a row) and the deal opens on the right, so you keep your place.
 
 - **Drag** the card to another column on the board.
 - Or open it and click **Stage: …**, or click a stage in the arrow bar on its page.
-- **Mark won** when they've bought: it counts in **Won this month**. **Mark lost** when they won't. Changed your mind? Pick another stage.
+- **Mark won** when they've bought: it counts in **Won this month**. **Mark lost** when they won't: you're asked why (pick a reason from the list or type one). Changed your mind? Pick another stage.
+- Deals also move **by themselves** when the pipeline has rules: a booked meeting, a payment, a tapped button. The deal's Activity shows each automatic move and why.
 
 Mark won and Mark lost use the stages in your pipeline marked **won** and **lost**. If they're missing, add them in [Pipelines](/help/crm/pipeline). A [workflow](/help/automation/workflows) can react when a deal reaches a stage.
 
@@ -153,7 +155,7 @@ To take a payment, see [Collect a payment](/help/crm/deal-payments).
 
 ![No deals in this pipeline yet.](/images/app/sales/deals-empty.png)
 
-The page says **No deals in this pipeline yet** with **New deal** and **Edit stages**. If you have no pipeline at all it says **Set up your stages first** with **Make a pipeline**.
+The page says **No deals in this pipeline yet** with **New deal** and **Stages and rules**. If you have no pipeline at all it says **Set up your stages first** with **Pick a pipeline**, which offers pipelines made for your kind of business.
 
 ## Limits
 
