@@ -1,121 +1,88 @@
 ---
-title: 'Auto-replies and welcome messages'
-description: 'Greet every new conversation with a welcome message, and answer common questions like “price” or “location” by themselves, day and night.'
+title: 'Welcome message and automatic answers'
+description: 'Greet everyone who messages your WhatsApp number, even at night, and answer common questions like “price” or “location” with a chat bot.'
 icon: 'robot'
 ---
 
-**Auto-replies** answer WhatsApp messages for you:
+Two things answer WhatsApp messages for you without anyone typing:
 
-- a **welcome message** for anyone who starts a conversation, and
-- **keyword replies** for words like “price”, “location” or “timing”.
+- the **welcome message**: a hello sent the moment someone messages your number, set on each number; and
+- **chat bots**: answers to words like “price”, “location” or “timing”, with buttons, questions and a hand-over to your team.
 
-They work on all your WhatsApp numbers, at any hour, and send one or more [quick replies](/help/snippet/list) (text, photos, documents or buttons).
+## The welcome message
 
-**Where:** **WhatsApp → Auto-replies** (side menu, under **Send & reply**), or **Numbers & profile → Automation → Welcome message → Set up**. [Open it →](https://app.adsera.in/dashboard/autoreply/whatsapp/list)
+**Where:** **WhatsApp → Numbers & profile**, pick the number, then the **Automation** tab. [Open it →](https://app.adsera.in/dashboard/channel/whatsapp?tab=automation)
 
-![The Auto-replies list.](/images/app/whatsapp/autoreply-list.png)
+![The welcome message on a number’s Automation tab, with the phone showing what customers see.](/images/app/whatsapp/welcome-message.png)
 
-## The list
+<Steps>
+<Step title="Write your hello">
+In **Message**, say who you are and what to send next. For example: *“Namaste, Greenleaf Realty here! Tell us the area and budget you have in mind, and we’ll send matching flats.”* Up to 4,096 characters. The phone on the right shows it as your customer will see it.
+</Step>
+<Step title="Choose who gets it">
+**Send it**:
+
+| Choice | Who gets the welcome |
+| --- | --- |
+| **Only their first message** | Each person once, the very first time they message you. |
+| **Also after 12 quiet hours** | First message, and again when they come back after 12 hours without messages. |
+| **Also after a quiet day** | The same after a day. Suits most businesses. |
+| **Also after 3 quiet days** / **a quiet week** | The same after 3 days or a week. |
+</Step>
+<Step title="Turn it on">
+Click **Turn on welcome message**. You see “Welcome message is on.” Later, change it and click **Save**, or use the switch at the top to pause it without losing it.
+</Step>
+</Steps>
+
+<Tip>
+The welcome message is one of the first steps in **Finish setting up** on Home. Click **Do it with me** there and AdsEra points at each part of the card.
+</Tip>
+
+If you made your welcome as an auto-reply before, the card says which saved replies it sends; write a message in the card to send that instead. A welcome shared by all your numbers says so: changing it on one number changes it everywhere.
+
+## Answer common questions with a chat bot
+
+Answers to words like “price”, “address” or “timing” are **chat bots**. A chat bot can do more than one reply: show buttons (*See prices*, *Book a visit*), ask a question and save the answer to the contact, and hand the chat to your team.
+
+**Where:** **WhatsApp → Chat bot**. [Open it →](https://app.adsera.in/dashboard/whatsapp/chatbot)
+
+1. Click **Templates** and pick a chat bot made for your business, like a price menu, or click **New workflow** to build your own.
+2. Start it with **A WhatsApp message arrives** and set the words that start it. Add a few ways of saying the same thing: “price”, “rate”, “cost”.
+3. Add the steps: send the answer (text, a photo, your price list PDF or buttons), wait for a reply, save it, or assign the chat.
+4. Switch it on.
+
+See [Workflows](/help/automation/workflows) for every step you can use, and [Quick replies](/help/snippet/list) for saved messages a chat bot can send.
+
+## Older keyword replies
+
+Keyword replies made before chat bots keep working. They’re on the **Older keyword replies** page: [open it](https://app.adsera.in/dashboard/autoreply/whatsapp/list).
+
+![Older keyword replies.](/images/app/whatsapp/autoreply-list.png)
 
 | Column | What it shows |
 | --- | --- |
-| Keywords | The words it answers, or **Welcome message** |
-| Created | When it was made |
-| Matching | **Similar words (80%)**, **Exact words**, **Contains the word**, or for a welcome: **First message only** / “New conversations, and after 24 hours quiet” |
-| Replies | The quick replies it sends. Click one to see it. |
+| Keywords | The words it answers |
+| Matching | **Similar words**, **Exact words** or **Contains the word** |
+| Replies | The quick replies it sends |
 | Status | **On** or **Off** |
 
-Type in **Search keywords** to find one. The **⋮** menu on a row has **Edit**, **Turn off** / **Turn on** and **Delete**.
-
-![No auto-replies yet.](/images/app/whatsapp/autoreply-empty.png)
-
-
-![The ⋮ menu of an auto-reply.](/images/app/whatsapp/autoreply-menu.png)
-
-## Set up a welcome message
-
-<Steps>
-<Step title="New auto-reply">Click **New auto-reply**.</Step>
-<Step title="Pick Welcome message">Under **When should it reply?** pick **Welcome message (any first message)**. No keywords needed.</Step>
-<Step title="Choose when it greets again">
-  In **Send it**:
-
-  | Option | Who gets it |
-  | --- | --- |
-  | **Only their first message ever** | Each person once |
-  | **Also when they come back after 24 hours** | And again after a day of quiet (good for most shops) |
-  | **… after 3 days / 7 days / 30 days** | And again after that much quiet |
-
-  ![Welcome message picked, with Send it.](/images/app/whatsapp/autoreply-welcome.png)
-</Step>
-<Step title="Next">Click **Next**.</Step>
-<Step title="Pick what it sends">
-  Click the quick replies to send (they show as chips at the top). Use **Type** and **Search…** to find them, or **Write a new reply** to make one now.
-
-  ![Step 2: pick or write the reply.](/images/app/whatsapp/autoreply-step2.png)
-</Step>
-<Step title="Save">Click **Save**. It works straight away.</Step>
-</Steps>
-
-## Answer a keyword
-
-<Steps>
-<Step title="New auto-reply">Click **New auto-reply**.</Step>
-<Step title="Add the words">
-  In **Keyword** type a word and click **Add** (or press Enter). Add a few ways people say it: price, rate, cost. Click × on a chip to remove it.
-
-  ![Keywords and how they match.](/images/app/whatsapp/autoreply-keyword.png)
-</Step>
-<Step title="Choose how it matches">See the table below. For **Similar words**, the slider sets how close (80% suits most words).</Step>
-<Step title="Pick the reply and save">Click **Next**, pick the quick replies, and click **Save**.</Step>
-</Steps>
-
-## How keywords match
-
-| Option | Fires when | Example: keyword “price” |
-| --- | --- | --- |
-| **Similar words (handles typos)** | The message is close to the word | “prise”, “Price” |
-| **Exact words** | The whole message is exactly the word | “price” only |
-| **Message contains the word** | The word is anywhere in the message | “what is the price of 2BHK?” |
-| **Welcome message (any first message)** | Anyone starts a conversation | Any first message |
-
-When several could fire, AdsEra uses **Message contains the word** first, then **Similar words**, then **Exact words**. 
-
-**One message, one answer.** When several things could reply, only the first of these does:
-
-1. A [workflow](/help/automation/workflows) that is waiting for this person's answer, or that starts on their keyword and sends a message.
-2. A matching keyword auto-reply (after the welcome, if this message starts the conversation).
-3. [Addy](/help/ai/addy), when it is on and a first message is more than a greeting.
-4. The welcome message: for a bare greeting such as "Hi" or "Namaste", or when Addy is not answering.
-
-## Turn off, edit or delete
-
-- **Turn off** (⋮ menu): stops it without deleting it. The status shows **Off**. **Turn on** starts it again.
-- **Edit**: change the words, the matching or the replies, then **Save**.
-- **Delete**: removes it for good. The quick replies it sent stay saved.
-
-## Fields
-
-| Field | What it does | Example | Required? |
-| --- | --- | --- | --- |
-| Keyword | Words that trigger it | price, rate | Yes, unless Welcome message |
-| When should it reply? | How words match, or Welcome message | Message contains the word | Yes |
-| Similarity slider | How close Similar words must be | 80% | For Similar words |
-| Send it | When a welcome is sent again | After 24 hours | For Welcome message |
-| Replies | Quick replies it sends, in order | “Price list” document | Yes |
+The **⋮** menu on a row has **Turn off** / **Turn on** and **Delete**. To change what one answers, build a chat bot for those words and delete the old reply.
 
 ## Troubleshooting
 
-| Problem | Why | Fix |
-| --- | --- | --- |
-| No reply arrives | It is **Off**, or the word didn’t match | Turn it on; use **Message contains the word**, or add more keywords |
-| Two replies arrive | A welcome and a keyword reply both fired | Expected: on a first message the welcome goes first, then the keyword reply |
-| A contact never gets auto-replies | Automatic replies are switched off for that contact | Switch them back on from the contact’s chat |
+| What you see | What to do |
+| --- | --- |
+| No **Automation** tab | Connect a WhatsApp number first: the welcome belongs to a number. See [Connect your WhatsApp number](/help/channel/whatsapp/connect). |
+| **Turn on welcome message** is grey | Write a message first. |
+| Someone didn’t get the welcome | They had messaged before. Pick **Also after a quiet day** to greet people when they come back. |
+| A customer got two answers | An older keyword reply and a chat bot both answered the same word. Turn off or delete the older reply. |
+| Nothing is sent at all | Check the number on **Overview**: a yellow or red box means something blocks messages. |
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Quick replies" icon="bolt" href="/help/snippet/list">What auto-replies send.</Card>
-  <Card title="Opt-in & opt-out keywords" icon="toggle-on" href="/help/channel/whatsapp/opt">STOP and START.</Card>
-  <Card title="Addy" icon="robot" href="/help/ai/addy">Your AI agent, for questions keywords can’t cover.</Card>
+  <Card title="Numbers & profile" icon="phone" href="/help/channel/whatsapp/whatsapp">Your number’s Overview, profile and Automation tab.</Card>
+  <Card title="Workflows" icon="diagram-project" href="/help/automation/workflows">Build chat bots and other automations.</Card>
+  <Card title="Quick replies" icon="bolt" href="/help/snippet/list">Saved messages to send in one tap.</Card>
+  <Card title="WhatsApp, step by step" icon="graduation-cap" href="/help/tutorials/whatsapp">The same steps as Learn inside AdsEra.</Card>
 </CardGroup>

@@ -24,6 +24,24 @@
             ]
           },
           {
+            "group": "Tutorials",
+            "icon": "graduation-cap",
+            "pages": [
+              "help/tutorials/index",
+              "help/tutorials/home",
+              "help/tutorials/inbox",
+              "help/tutorials/email",
+              "help/tutorials/contacts",
+              "help/tutorials/sales",
+              "help/tutorials/whatsapp",
+              "help/tutorials/automations",
+              "help/tutorials/ads",
+              "help/tutorials/reports",
+              "help/tutorials/ai",
+              "help/tutorials/settings"
+            ]
+          },
+          {
             "group": "Home",
             "pages": [
               "help/dashboard"
