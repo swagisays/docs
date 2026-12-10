@@ -14,41 +14,77 @@
         "tab": "Help Center",
         "groups": [
           {
-            "group": "Get Started",
+            "group": "Get started",
             "pages": [
               "help/introduction/adsera",
+              {
+                "group": "Sign up and sign in",
+                "pages": [
+                  "help/account/register",
+                  "help/account/login",
+                  "help/account/forgot"
+                ]
+              },
+              "help/introduction/price",
+              "help/account/plan",
+              "help/introduction/page-introductions",
               "help/introduction/getting-around",
               "help/introduction/education-hub",
-              "help/introduction/page-introductions",
-              "help/introduction/price"
-            ]
-          },
-          {
-            "group": "Tutorials",
-            "icon": "graduation-cap",
-            "pages": [
-              "help/tutorials/index",
-              "help/tutorials/home",
-              "help/tutorials/inbox",
-              "help/tutorials/email",
-              "help/tutorials/contacts",
-              "help/tutorials/sales",
-              "help/tutorials/whatsapp",
-              "help/tutorials/automations",
-              "help/tutorials/ads",
-              "help/tutorials/reports",
-              "help/tutorials/ai",
-              "help/tutorials/settings"
-            ]
-          },
-          {
-            "group": "Home",
-            "pages": [
               "help/dashboard"
             ]
           },
           {
-            "group": "Inbox",
+            "group": "Step-by-step tutorials",
+            "icon": "graduation-cap",
+            "pages": [
+              "help/tutorials/index",
+              "help/tutorials/home",
+              "help/tutorials/settings",
+              "help/tutorials/whatsapp",
+              "help/tutorials/inbox",
+              "help/tutorials/email",
+              "help/tutorials/contacts",
+              "help/tutorials/sales",
+              "help/tutorials/automations",
+              "help/tutorials/ads",
+              "help/tutorials/ai",
+              "help/tutorials/reports"
+            ]
+          },
+          {
+            "group": "Set up your account",
+            "pages": [
+              "help/account/company",
+              "help/account/team",
+              "help/account/account",
+              {
+                "group": "Connect WhatsApp",
+                "pages": [
+                  "help/channel/whatsapp/connect",
+                  "help/channel/whatsapp/whatsapp",
+                  "help/channel/whatsapp/primary-number",
+                  "help/channel/whatsapp/opt",
+                  "help/channel/whatsapp/calling",
+                  "help/channel/whatsapp/troubleshooting"
+                ]
+              },
+              "help/autoreply/wa",
+              {
+                "group": "Bring in your contacts",
+                "pages": [
+                  "help/audiance/file",
+                  "help/audiance/google-sheets",
+                  "help/audiance/import-with-ai",
+                  "help/audiance/copy",
+                  "help/audiance/lead-sources",
+                  "help/audiance/attribute",
+                  "help/audiance/label"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Talk to customers",
             "pages": [
               "help/inbox/chat",
               "help/inbox/notes",
@@ -56,9 +92,17 @@
               "help/inbox/24-hour-window",
               "help/inbox/team",
               "help/inbox/contact-panel",
-              "help/inbox/errors",
-              "help/inbox/payments",
               "help/inbox/calling",
+              "help/inbox/payments",
+              "help/inbox/errors",
+              {
+                "group": "Quick replies",
+                "pages": [
+                  "help/snippet/list",
+                  "help/snippet/create",
+                  "help/snippet/interactive"
+                ]
+              },
               {
                 "group": "Email",
                 "pages": [
@@ -74,57 +118,22 @@
             ]
           },
           {
-            "group": "Contacts",
+            "group": "Organise contacts",
             "pages": [
               "help/audiance/audiance",
+              "help/audiance/view",
               "help/audiance/filters",
               "help/audiance/segment",
-              "help/audiance/bulk",
-              "help/audiance/view",
-              "help/audiance/opt-in",
               "help/audiance/list",
-              "help/audiance/file",
-              "help/audiance/import-with-ai",
+              "help/audiance/bulk",
               "help/audiance/merge-duplicates",
-              "help/audiance/copy",
-              "help/audiance/google-sheets",
-              "help/audiance/lead-sources",
-              "help/audiance/attribute",
-              "help/audiance/label",
+              "help/audiance/opt-in",
               "help/sales/forms"
             ]
           },
           {
-            "group": "Sales",
+            "group": "Send messages",
             "pages": [
-              "help/sales/lead-to-payment",
-              "help/sales/prospects",
-              "help/sales/own-leads",
-              "help/crm/deal",
-              "help/crm/deal-payments",
-              "help/sales/meetings",
-              "help/sales/tasks",
-              "help/crm/orders",
-              "help/crm/pipeline",
-              "help/crm/lead-handover",
-              "help/crm/product",
-              "help/crm/product-types"
-            ]
-          },
-          {
-            "group": "WhatsApp",
-            "pages": [
-              {
-                "group": "Numbers & profile",
-                "pages": [
-                  "help/channel/whatsapp/connect",
-                  "help/channel/whatsapp/whatsapp",
-                  "help/channel/whatsapp/primary-number",
-                  "help/channel/whatsapp/troubleshooting",
-                  "help/channel/whatsapp/opt",
-                  "help/channel/whatsapp/calling"
-                ]
-              },
               {
                 "group": "Templates",
                 "pages": [
@@ -151,33 +160,24 @@
                   "help/campaign/wa/google-sheet"
                 ]
               },
-              {
-                "group": "Auto-replies",
-                "pages": [
-                  "help/autoreply/wa"
-                ]
-              },
-              {
-                "group": "Quick replies",
-                "pages": [
-                  "help/snippet/list",
-                  "help/snippet/create",
-                  "help/snippet/interactive"
-                ]
-              },
-              {
-                "group": "File manager",
-                "pages": [
-                  "help/file/manager"
-                ]
-              },
-              {
-                "group": "WhatsApp Flows",
-                "pages": [
-                  "help/automation/whatsapp-flows",
-                  "help/automation/whatsapp-flows-booking"
-                ]
-              },
+              "help/file/manager"
+            ]
+          },
+          {
+            "group": "Sell",
+            "pages": [
+              "help/sales/lead-to-payment",
+              "help/sales/prospects",
+              "help/sales/own-leads",
+              "help/crm/deal",
+              "help/crm/pipeline",
+              "help/sales/tasks",
+              "help/sales/meetings",
+              "help/crm/deal-payments",
+              "help/crm/orders",
+              "help/crm/lead-handover",
+              "help/crm/product",
+              "help/crm/product-types",
               {
                 "group": "Sell on WhatsApp",
                 "pages": [
@@ -189,36 +189,45 @@
             ]
           },
           {
-            "group": "Automation",
+            "group": "Automate",
             "pages": [
               "help/automation/workflows",
               "help/automation/workflow-templates",
-              "help/automation/drips",
               "help/automation/triggers",
               "help/automation/steps",
               "help/automation/test-and-runs",
+              "help/automation/drips",
+              "help/automation/whatsapp-flows",
+              "help/automation/whatsapp-flows-booking",
               "help/automation/data-tables"
             ]
           },
           {
-            "group": "Ads",
+            "group": "AI agents",
+            "pages": [
+              "help/ai/addy",
+              "help/ai/addy-knowledge",
+              "help/ai/addy-selling",
+              "help/ai/addy-agents",
+              "help/ai/closer",
+              "help/ai/closer-goals",
+              "help/ai/ask-ai",
+              "help/ai/credits"
+            ]
+          },
+          {
+            "group": "Grow with ads",
             "pages": [
               "help/integrations/meta-ads",
               "help/ads/connect",
-              "help/ads/results",
               "help/ads/create",
+              "help/ads/results",
               "help/ads/pages",
               "help/ads/pixel-events"
             ]
           },
           {
-            "group": "Trust & security",
-            "pages": [
-              "help/legal/sub-processors"
-            ]
-          },
-          {
-            "group": "Reports",
+            "group": "Measure",
             "pages": [
               "help/reports/index",
               "help/reports/create",
@@ -230,51 +239,21 @@
             ]
           },
           {
-            "group": "AI",
-            "pages": [
-              "help/ai/addy",
-              "help/ai/addy-knowledge",
-              "help/ai/addy-selling",
-              "help/ai/addy-agents",
-              "help/ai/closer",
-              "help/ai/closer-goals",
-              "help/ai/ask-ai",
-              "help/ai/credits",
-              "help/ai/connect-ai-apps"
-            ]
-          },
-          {
-            "group": "Marketplace",
+            "group": "Connect your apps",
             "pages": [
               "help/integrations/marketplace",
               "help/integrations/calcom",
               "help/integrations/calendly",
               "help/integrations/zoom",
-              "help/integrations/indiamart",
               "help/integrations/google-sheets",
+              "help/integrations/indiamart",
               "help/integrations/slack",
               "help/integrations/zeptomail",
               "help/automation/email-accounts",
               "help/integrations/dialogflow",
+              "help/integrations/pabbly",
               "help/integrations/ai-connectors",
-              "help/integrations/pabbly"
-            ]
-          },
-          {
-            "group": "Settings",
-            "pages": [
-              {
-                "group": "Sign in",
-                "pages": [
-                  "help/account/login",
-                  "help/account/register",
-                  "help/account/forgot"
-                ]
-              },
-              "help/account/account",
-              "help/account/company",
-              "help/account/team",
-              "help/account/plan",
+              "help/ai/connect-ai-apps",
               {
                 "group": "Developers",
                 "pages": [
@@ -282,6 +261,12 @@
                   "help/account/webhooks"
                 ]
               }
+            ]
+          },
+          {
+            "group": "Trust & security",
+            "pages": [
+              "help/legal/sub-processors"
             ]
           }
         ]
