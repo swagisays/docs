@@ -46,14 +46,15 @@ Click **New goal**. The window has five tabs; the line at the top of each says w
   | Field | What it does |
   |---|---|
   | Specific contacts | Pick people one by one (handy to try Closer on a few first). |
-  | Segments, Labels, Lists | Whole groups, like a "Quiet for 30 days" segment. |
+  | Segments | Closer follows up everyone in these segments **until they leave them**, even while your team is calling them. See [Goals with segments](#goals-with-segments). |
+  | Labels, Lists | Whole groups. |
   | Lifecycle stages | Contacts at these stages. |
   | Lead sources | Meta instant forms, Click-to-WhatsApp ads, Website (from an ad), Cal.com or Calendly (from an ad). |
   | Known leads who visited my website | From the [website tag](/help/ai/closer#website). |
   | Open deals in pipeline / At stages | Leads with an open deal at these stages. |
   | New contacts only: created in the last … days | For labels, sources, website and pipeline (picked contacts, lists and segments are always included). |
   | Follow up after … hours without a reply | Leads who wrote more recently are left to Addy or your team. |
-  | Revive leads that never replied after … days | A fresh restart with a new angle (at most twice; 0 = never). |
+  | Revive leads that never replied after … days | A fresh restart with a new angle (at most twice; 0 = never). Not shown for goals with segments. |
   | Never follow up contacts at these lifecycle stages / with these labels | Checked every night. |
 </Step>
 <Step title="What to say">
@@ -78,9 +79,9 @@ Click **New goal**. The window has five tabs; the line at the top of each says w
   | WhatsApp | On/off. **WhatsApp numbers it works on**: a lead stays on the number they chat on; new warm leads go from Sales numbers, cold ones from Marketing. Empty = your first number. |
   | Templates it may use (24h window closed) | Empty = the number's approved templates. Designing content adds new ones. |
   | Email | On/off. **Send through** ZeptoMail or a mailbox you connected in Email. |
-  | Keep trying for | 7, 15, 30, 45 or 60 days. |
+  | Keep trying for | 7, 15, 30, 45 or 60 days. Goals with segments have no end date. |
   | Style | **Gentle** (every 3 days, 2 WhatsApps + 1 email a week), **Balanced** (every 2 days, 2 + 2), **Persistent** (daily, up to 4 + 3). |
-  | Most follow-ups per lead / Hours between follow-ups / Stop after … days without a reply | Fine-tune the pace. |
+  | Most follow-ups per lead / Hours between follow-ups / Stop after … days without a reply | Fine-tune the pace. Goals with segments only have the hours between follow-ups. |
   | Send at any hour | On: each lead gets the hour they're usually active. Off: pick **Don't send from** and **…until** (quiet hours). |
   | Follow up on Sundays | Off: never on Sundays. |
 </Step>
@@ -98,6 +99,18 @@ Click **New goal**. The window has five tabs; the line at the top of each says w
   Click **Create goal**. It starts switched **off** so you can try it first.
 </Step>
 </Steps>
+
+## Goals with segments
+
+Pick a segment in a goal and the segment decides who Closer follows up:
+
+- **In the segment:** Closer keeps following up. Logging a call in [Prospects](/help/sales/prospects), other emails and workflows, or the number of follow-ups so far don't stop it.
+- **Left the segment:** Closer stops, and messages already planned are not sent. If they come back into the segment, it starts again.
+
+Segments are checked every night before Closer plans, and again just before each message goes out. Leads who were stopped earlier but are still in the segment come back up to 50 a night per goal, newest first.
+
+Closer still stops when the lead reaches the goal, says no, unsubscribes, is marked **Not interested** or junk, or when you pause them or mark them lost. It also keeps to your pace: the gap between follow-ups, the weekly limits, quiet hours and **Follow up after … hours without a reply**.
+
 
 ## The goal card
 
