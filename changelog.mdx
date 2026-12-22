@@ -7,6 +7,27 @@ rss: true
 
 See what's coming next on the [Roadmap](/roadmap).
 
+<Update label="22 December 2026" description="Website plans: no more blocked buyers, and a code check" tags={["Payments", "Sales", "API"]}>
+  ## Buyers are no longer turned away
+
+  When a buyer's email and phone were on two different contacts, your plans embed refused the sale. Now it goes through, on the contact you choose: **Email first** or **Phone first**. Until the buyer proves the detail is theirs, the payment link doesn't use that contact's credit or show its saved details.
+
+  ## Ask buyers for a code
+
+  - **Email or WhatsApp:** the buyer gets a 6-digit code and enters it before paying. The detail they prove picks their contact.
+  - **Your own email:** send from your mailbox with your own HTML, using `{{name}}`, `{{email}}` and `{{otp}}`. Start from an email template, or copy our AI prompt to write one.
+  - **Your own WhatsApp template:** any approved authentication template, sent from its number.
+  - New embed keys start with the code on. Existing ones keep it off until you turn it on.
+
+  [Sell plans on your website](/help/crm/plans-embed)
+
+  ## Checkout API
+
+  Start a subscription from your own server and get the payment link back: no code needed, name the buyer by contact ID or by email and phone.
+
+  [Start a subscription checkout](/api-reference/crm/checkout/create)
+</Update>
+
 <Update label="11 December 2026" description="A simpler AdsEra, and getting paid in one place" tags={["Design", "Getting started", "Payments", "Billing", "Reports", "Ads"]}>
   ## Get paid, all in one place
 

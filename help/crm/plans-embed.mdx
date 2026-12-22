@@ -1,0 +1,56 @@
+---
+title: "Sell plans on your website"
+description: "Show your subscription plans on your own site, let buyers pay, and choose how buyers are checked and matched to your contacts."
+icon: "window-maximize"
+---
+
+Put your subscription plans on any website with a short piece of code. Buyers pick a plan, enter their details and pay through your Razorpay account. Each sale becomes a contact, a deal and a subscription in AdsEra.
+
+## Before you start
+
+- **Razorpay connected** in **Payments → Get paid**.
+- **A deal pipeline** with at least one open stage (not Won or Lost).
+- **Plans shown on the website:** open the product, click **Edit** and turn on **Show on website**. Prices in INR can be bought; other currencies are shown only.
+
+## Get the code
+
+1. Open **Products**, then the subscription product, and click **Embed code**.
+2. Choose what to show (this product or all products on your website) and what happens when someone picks a plan: **Buy it here** or **Send to my page**.
+3. Copy the code for HTML, React or Next.js and paste it into your site.
+
+One embed key covers all your products. **Regenerate** gives a new key, and sites using the old code stop showing your plans.
+
+## Match buyers to your contacts
+
+When a buyer's email and phone are on two different contacts, **Match buyers to your contacts by** decides which contact the sale goes on:
+
+- **Email first:** the contact with that email.
+- **Phone first:** the contact with that phone.
+
+Nobody is turned away because of this. Until a buyer proves the detail is theirs with a code (below), the payment links don't use that contact's credit balance and don't show its saved name or phone. The contact itself is never changed.
+
+## Ask buyers for a code
+
+Turn on **Ask buyers for a code before they pay** to check that buyers own the email or phone they type. The buyer chooses **Email** or **WhatsApp**, gets a 6-digit code, and enters it before paying. The detail they prove picks their contact.
+
+<Note>
+New embed keys start with the code on. Keys made before 22 December 2026 keep it off until you turn it on. The setting covers all your embeds.
+</Note>
+
+### By email
+
+- **Send from:** one of your connected mailboxes. With **Automatic**, a shared mailbox is used, never a teammate's private one. Without one, the code goes from AdsEra's own address with our simple email.
+- **Subject and HTML:** write your own, or start from one of your email templates. Use `{{name}}`, `{{email}}` and `{{otp}}`. The email must show `{{otp}}` in its text (not only in a comment or a link), or it can't be saved.
+- **Copy an AI prompt for this email** gives you a ready prompt: paste it into any AI chat, then paste the HTML it writes into the box.
+
+### By WhatsApp
+
+Pick one of your **approved authentication templates** (the WhatsApp category for login codes). The code is sent from that template's number. Create one in **WhatsApp templates** with the category **Authentication** if you don't have one yet.
+
+### Limits
+
+A buyer can ask for 3 codes in 15 minutes and try 10 times. Each embed key sends at most 100 codes an hour. A code works for 10 minutes and only for the email or phone it was sent to.
+
+## Selling inside your own app
+
+When buyers are already signed in to your app, you don't need a code: start the checkout from your server with the [checkout API](/api-reference/crm/checkout/create). Your API key vouches for the buyer, and you can name them by contact ID.

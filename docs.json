@@ -178,6 +178,7 @@
               "help/crm/lead-handover",
               "help/crm/product",
               "help/crm/product-types",
+              "help/crm/plans-embed",
               {
                 "group": "Sell on WhatsApp",
                 "pages": [
@@ -379,6 +380,13 @@
               "api-reference/crm/deals/list",
               "api-reference/crm/deals/get",
               "api-reference/crm/deals/update"
+            ]
+          },
+          {
+            "group": "CRM: Plans & checkout",
+            "pages": [
+              "api-reference/crm/checkout/plans",
+              "api-reference/crm/checkout/create"
             ]
           },
           {

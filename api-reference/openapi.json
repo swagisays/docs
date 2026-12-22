@@ -3617,6 +3617,153 @@
           }
         }
       }
+    },
+    "/api/pub/crm/plans": {
+      "get": {
+        "tags": [
+          "CRM: Plans & checkout"
+        ],
+        "summary": "List plans",
+        "operationId": "crmListPlans",
+        "description": "The subscription plans you show on your website (Show on website), with their current prices and features: the same list your plans embed shows.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CrmPlans"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit: 120 requests a minute per app. See the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pub/crm/checkout": {
+      "post": {
+        "tags": [
+          "CRM: Plans & checkout"
+        ],
+        "summary": "Start a subscription checkout",
+        "operationId": "crmCheckout",
+        "description": "Starts a subscription for a buyer and returns where they pay: payLink (the first payment) or authUrl (they set up autopay). From your server, no buyer code is asked: your API key vouches for the buyer. Name the buyer by contactId, or by email/phone; these are matched to your contacts like the embed (your Email first / Phone first setting), and a new contact is made when none matches. A second call within 2 minutes for the same contact, price, quantity and ref returns the same link. Needs Razorpay connected and a pipeline with an open stage.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrmCheckout"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "payLink": {
+                          "type": "string",
+                          "example": "https://app.adsera.in/pay/abc123"
+                        },
+                        "authUrl": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not available, a stale amount, a bad ref, or the plan can’t be bought online right now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contact not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit: 120 requests a minute per app. See the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6440,6 +6587,178 @@
           "reason": {
             "type": "string",
             "description": "Why it wasn't sent: outside_24h_window (no template set for the event), a_person_is_handling_this_chat, addy_off, addy_not_set_up, event_turned_off, contact_not_found, no_whatsapp_number, not_in_audience, out_of_credits, busy_try_again."
+          }
+        }
+      },
+      "CrmPlanPrice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as priceId."
+          },
+          "amount": {
+            "type": "number",
+            "example": 999,
+            "description": "What is charged now, per unit (an active offer included)."
+          },
+          "was": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The standard amount while an offer runs."
+          },
+          "currency": {
+            "type": "string",
+            "example": "INR"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "quarterly",
+              "yearly"
+            ]
+          },
+          "intervalCount": {
+            "type": "integer",
+            "example": 1
+          },
+          "taxRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "taxIncluded": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CrmPlans": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "plans": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Send this as planId."
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "trialDays": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "setupFee": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "prices": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/CrmPlanPrice"
+                        }
+                      },
+                      "features": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                },
+                "addOns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "intervals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CrmCheckout": {
+        "type": "object",
+        "required": [
+          "planId",
+          "priceId"
+        ],
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "A plan from List plans."
+          },
+          "priceId": {
+            "type": "string",
+            "description": "One of that plan’s prices. INR only for now."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 1
+          },
+          "amount": {
+            "type": "number",
+            "description": "Optional. When sent, it must equal the price’s amount now, or the checkout is refused (so an offer that ended can’t charge a stale price)."
+          },
+          "contactId": {
+            "type": "string",
+            "description": "The buyer, one of your contacts. Without it, send email and/or phone."
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "description": "With the country code. A 10-digit Indian number gets 91."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Saved on a new contact only."
+          },
+          "ref": {
+            "type": "object",
+            "description": "Your own reference (a JSON object up to 1 KB): it comes back in every billing webhook. No billing key, no names starting with $ or containing a dot."
           }
         }
       }
