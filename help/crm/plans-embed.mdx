@@ -54,3 +54,5 @@ A buyer can ask for 3 codes in 15 minutes and try 10 times. Each embed key sends
 ## Selling inside your own app
 
 When buyers are already signed in to your app, you don't need a code: start the checkout from your server with the [checkout API](/api-reference/crm/checkout/create). Your API key vouches for the buyer, and you can name them by contact ID.
+
+The API sells any product, not only the plans on your website: a subscription renews each period, or is paid once for one period (`billing: "one_time"`), and any other product becomes a one-time order with a payment link. [List products](/api-reference/crm/checkout/products) gives you the product and price IDs.

@@ -3677,9 +3677,9 @@
         "tags": [
           "CRM: Plans & checkout"
         ],
-        "summary": "Start a subscription checkout",
+        "summary": "Start a checkout",
         "operationId": "crmCheckout",
-        "description": "Starts a subscription for a buyer and returns where they pay: payLink (the first payment) or authUrl (they set up autopay). From your server, no buyer code is asked: your API key vouches for the buyer. Name the buyer by contactId, or by email/phone; these are matched to your contacts like the embed (your Email first / Phone first setting), and a new contact is made when none matches. A second call within 2 minutes for the same contact, price, quantity and ref returns the same link. Needs Razorpay connected and a pipeline with an open stage.",
+        "description": "Sells any product to a buyer and returns where they pay. From your server, no buyer code is asked: your API key vouches for the buyer.\n\n- **Subscription product:** a subscription at priceId. billing recurring (default) renews every period; billing one_time is one period paid once. Answers payLink (the first payment) or authUrl (they set up autopay).\n- **Any other product:** a one-time order: a deal with the priced line and a payment link. Answers payLink and dealId.\n\nName the buyer by contactId, or by email/phone (matched to your contacts like the embed, Email first / Phone first; a new contact is made when none matches). For subscriptions, a second call within 2 minutes for the same contact, price, quantity, billing and ref returns the same link; each one-time order call makes a new order. Needs Razorpay connected and a pipeline with an open stage.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3711,6 +3711,10 @@
                         },
                         "authUrl": {
                           "type": "string"
+                        },
+                        "dealId": {
+                          "type": "string",
+                          "description": "One-time orders: the deal made for it."
                         }
                       }
                     }
@@ -3754,6 +3758,102 @@
           },
           "429": {
             "description": "Rate limit: 120 requests a minute per app. See the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pub/crm/products": {
+      "get": {
+        "tags": [
+          "CRM: Plans & checkout"
+        ],
+        "summary": "List products",
+        "operationId": "crmListProducts",
+        "description": "Every active, non-private product with its standard prices: the productId and priceId values checkout takes. Variants carry their parentId; type is subscription, item, service, course or property.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "parentId": {
+                            "type": "string"
+                          },
+                          "sku": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "prices": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "interval": {
+                                  "type": "string"
+                                },
+                                "intervalCount": {
+                                  "type": "integer"
+                                },
+                                "label": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Error",
             "content": {
               "application/json": {
                 "schema": {
@@ -6716,18 +6816,28 @@
       },
       "CrmCheckout": {
         "type": "object",
-        "required": [
-          "planId",
-          "priceId"
-        ],
+        "required": [],
         "properties": {
+          "productId": {
+            "type": "string",
+            "description": "Any active product (from List products): a subscription product starts a subscription; any other product (item, service, course, property) is a one-time order. Send this or planId."
+          },
           "planId": {
             "type": "string",
-            "description": "A plan from List plans."
+            "description": "A plan from List plans (show-on-website plans only), as before. Use productId for anything else."
           },
           "priceId": {
             "type": "string",
-            "description": "One of that plan’s prices. INR only for now."
+            "description": "Required for a subscription (one of its recurring prices). Optional for a one-time product: its default price is used. INR only for now."
+          },
+          "billing": {
+            "type": "string",
+            "enum": [
+              "recurring",
+              "one_time"
+            ],
+            "default": "recurring",
+            "description": "Subscription products: recurring renews every period; one_time pays one period once and then ends (no reminders, no renewal). Other products are always one_time."
           },
           "quantity": {
             "type": "integer",
@@ -6758,7 +6868,12 @@
           },
           "ref": {
             "type": "object",
-            "description": "Your own reference (a JSON object up to 1 KB): it comes back in every billing webhook. No billing key, no names starting with $ or containing a dot."
+            "description": "Subscriptions only: your own reference (a JSON object up to 1 KB) that comes back in every billing webhook. No billing key, no names starting with $ or containing a dot."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 150,
+            "description": "One-time orders: the deal's title (default: the product name)."
           }
         }
       }

@@ -386,6 +386,7 @@
             "group": "CRM: Plans & checkout",
             "pages": [
               "api-reference/crm/checkout/plans",
+              "api-reference/crm/checkout/products",
               "api-reference/crm/checkout/create"
             ]
           },
