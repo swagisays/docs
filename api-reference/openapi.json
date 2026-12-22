@@ -3715,6 +3715,14 @@
                         "dealId": {
                           "type": "string",
                           "description": "One-time orders: the deal made for it."
+                        },
+                        "paid": {
+                          "type": "boolean",
+                          "description": "true when the buyer's credit balance paid it in full: there is no link to send."
+                        },
+                        "subscriptionId": {
+                          "type": "string",
+                          "description": "With paid, for a subscription."
                         }
                       }
                     }
