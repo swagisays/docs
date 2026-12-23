@@ -3777,6 +3777,81 @@
         }
       }
     },
+    "/api/pub/crm/products/{id}": {
+      "get": {
+        "tags": [
+          "CRM: Plans & checkout"
+        ],
+        "summary": "Get a product",
+        "operationId": "crmGetProduct",
+        "description": "One product with everything a product page needs: description, pictures, stock, variants and the prices charged now.\n\nTo sell it, send its id and one of its prices' id to [Start a checkout](/api-reference/crm/checkout/create) as productId and priceId. When variants isn't empty, let the buyer pick one and send the variant's id and price.\n\n- Call it from your server, never from the browser: the Secret must stay private.\n- Prices are in rupees, the currency checkout charges in.\n- Checkout doesn't stop a sale when inStock is false: hide your buy button yourself.\n- For a subscription's feature list, use [List plans](/api-reference/crm/checkout/plans).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The product's id, from List products.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CrmProduct"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Your plan doesn't include this, or it has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such product, or it is private, a draft, discontinued or inactive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit: 120 requests a minute per app. See the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/pub/crm/products": {
       "get": {
         "tags": [
@@ -6749,6 +6824,179 @@
             "type": "boolean"
           }
         }
+      },
+      "CrmProductPrice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send as priceId to checkout."
+          },
+          "amount": {
+            "type": "number",
+            "example": 400,
+            "description": "The price charged now, with any running offer applied. Per unit when unit isn't \"each\"."
+          },
+          "was": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "example": 500,
+            "description": "The usual price while an offer is running, else null."
+          },
+          "currency": {
+            "type": "string",
+            "example": "INR"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "one_time",
+              "daily",
+              "weekly",
+              "monthly",
+              "quarterly",
+              "yearly"
+            ]
+          },
+          "intervalCount": {
+            "type": "integer",
+            "example": 1
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taxRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "example": 18,
+            "description": "GST percent, or null."
+          },
+          "taxIncluded": {
+            "type": "boolean",
+            "description": "false: tax is added on top of amount at checkout."
+          },
+          "unit": {
+            "type": "string",
+            "example": "each"
+          }
+        }
+      },
+      "CrmProductVariant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send as productId to checkout."
+          },
+          "name": {
+            "type": "string",
+            "example": "Shirt"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "subscription",
+              "item",
+              "service",
+              "course",
+              "property"
+            ]
+          },
+          "parentId": {
+            "type": "string",
+            "description": "Variants only: the product it belongs to."
+          },
+          "addOnOf": {
+            "type": "string",
+            "description": "Add-on products only: the id of the product it is an add-on of."
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Variants only: what makes it different.",
+            "example": {
+              "Colour": "Red"
+            }
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A variant without its own uses its parent's. The same goes for brand, images, setupFee and trialDays."
+          },
+          "sku": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Picture links, main one first."
+          },
+          "inStock": {
+            "type": "boolean"
+          },
+          "setupFee": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Subscriptions only: rupees added once to the first payment."
+          },
+          "trialDays": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Subscriptions only."
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrmProductPrice"
+            },
+            "description": "The prices checkout takes. Empty when the product itself can't be bought, for example when it has variants: sell one of those."
+          }
+        }
+      },
+      "CrmProduct": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CrmProductVariant"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "variants": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CrmProductVariant"
+                },
+                "description": "What the buyer picks from, each with its own prices, pictures and stock. Empty when there are none."
+              }
+            }
+          }
+        ]
       },
       "CrmPlans": {
         "type": "object",
