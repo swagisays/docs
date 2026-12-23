@@ -3814,6 +3814,10 @@
                           "parentId": {
                             "type": "string"
                           },
+                          "addOnOf": {
+                            "type": "string",
+                            "description": "Add-on products only: the id of the product it is an add-on of."
+                          },
                           "sku": {
                             "type": [
                               "string",
